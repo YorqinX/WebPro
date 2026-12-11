@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant QR POS: Installation Guide</title>
+<style>
+  body { margin: 0; background: #070b14; color: #e6eaf2; font: 16px/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 16px 64px; }
+  a { color: #2dd4bf; }
+  h2 { margin-top: 40px; border-bottom: 1px solid #22304a; padding-bottom: 6px; }
+  pre { background: #0f1728; border: 1px solid #22304a; border-radius: 8px; padding: 12px; overflow-x: auto; }
+  code { background: #0f1728; border-radius: 4px; padding: 1px 5px; }
+  pre code { padding: 0; }
+  .note { border-left: 4px solid #fbbf24; background: #171a1f; padding: 8px 14px; }
+</style>
+</head>
+<body>
+<main>
+<p><a href="../index.html#projects">← Back to portfolio</a></p>
+<h1>Restaurant QR Ordering &amp; POS</h1>
+<p>Guests scan the QR code on their table, order from their phone and call a waiter. Staff see orders live, manage the menu and tables, print kitchen tickets and download sales history. The guest menu works in English, Korean and Uzbek. It runs on the restaurant's own PC with Node.js, SQLite and Caddy.</p>
+<pre><code>Guest phone → your domain (DNS) → router → Caddy (HTTPS) → Node server (port 3000) → printer</code></pre>
+
+<nav aria-label="Guide sections"><ol>
+<li><a href="#need">What you need</a></li><li><a href="#node">Install Node.js and the app</a></li><li><a href="#config">Settings: password and address</a></li>
+<li><a href="#name">Rename the restaurant</a></li><li><a href="#printer">Kitchen printer</a></li><li><a href="#dns">DNS and router</a></li>
+<li><a href="#caddy">Install and run Caddy</a></li><li><a href="#run">Daily use</a></li><li><a href="#fix">Troubleshooting</a></li>
+</ol></nav>
+
+<h2 id="need">1. What you need</h2>
+<ul>
+<li>A Windows PC that stays on during opening hours</li>
+<li>An internet router you can log in to</li>
+<li>A thermal receipt printer on a COM (serial or USB virtual COM) port. The setup was written for a Sewoo printer.</li>
+<li>The project folder, supplied by the developer</li>
+</ul>
+
+<h2 id="node">2. Install Node.js and the app</h2>
+<ol>
+<li>Download the <strong>LTS</strong> installer from <a href="https://nodejs.org">nodejs.org</a> and install it with the default options.</li>
+<li>Copy the project folder to the PC, for example <code>C:\restaurantPOS</code>.</li>
+<li>Open Command Prompt and run:
+<pre><code>cd C:\restaurantPOS
+node -v
+npm install</code></pre></li>
+<li>Test it with <code>node server.js</code>. The admin page opens in your browser. Press Ctrl+C to stop.</li>
+</ol>
+
+<h2 id="config">3. Settings: password and address</h2>
+<p>Open <code>server.js</code> in Notepad. The settings are near the top.</p>
+<pre><code>const RESTAURANT_SECRET = 'a-long-random-text';   // used to make table QR codes
+const ADMIN_FILE = 'admin-page-name.html';        // file name inside the public folder
+const ADMIN_USER = 'your-user-name';
+const ADMIN_PASS = 'your-strong-password';
+const PRINTER_COM_PORT = 'COM3';
+const PUBLIC_BASE_URL = 'https://yourname.ddns.net';</code></pre>
+<h3>Change the password</h3>
+<ol><li>Replace the value of <code>ADMIN_PASS</code> (and <code>ADMIN_USER</code> if you like). Use at least 12 characters and do not reuse another password.</li>
+<li>Save the file, then close the server window and start it again.</li>
+<li>Close the browser fully and sign in with the new password.</li></ol>
+<p>After 5 wrong attempts, sign-in is blocked for 15 minutes. Restarting the server clears the block.</p>
+<p class="note">Change <code>RESTAURANT_SECRET</code> once, before printing QR codes. Changing it later makes every printed code stop working.</p>
+<p class="note">If you rename the admin page, rename the file in <code>public</code> and <code>ADMIN_FILE</code> together. The server window shows your password at startup, so keep that screen private.</p>
+
+<h2 id="name">4. Rename the restaurant</h2>
+<table><thead><tr><th align="left">File</th><th align="left">What to change</th></tr></thead><tbody>
+<tr><td><code>public/index.html</code></td><td><code>&lt;title&gt;Table Menu&lt;/title&gt;</code> and the <code>digitalMenu</code> text for <code>en</code>, <code>ko</code> and <code>uz</code></td></tr>
+<tr><td>Admin page in <code>public</code></td><td><code>&lt;title&gt;</code> and the <code>pageTitle</code> text for each language</td></tr>
+<tr><td><code>server.js</code></td><td><code>Basic realm="..."</code> (two places), the name in the sign-in box</td></tr>
+<tr><td><code>start.bat</code></td><td>The window title in quotes</td></tr>
+</tbody></table>
+<p>Use Find and Replace (Ctrl+H), save as UTF-8, restart the server and refresh the page.</p>
+
+<h2 id="printer">5. Kitchen printer</h2>
+<ol>
+<li>Install the printer's Windows driver and connect it.</li>
+<li>Open <strong>Device Manager → Ports (COM &amp; LPT)</strong> and note the port, such as COM3. Put it in <code>PRINTER_COM_PORT</code>.</li>
+<li>Match the speed on the printer's self-test slip (this setup uses 9600):
+<pre><code>mode COM3 BAUD=9600 PARITY=n DATA=8 STOP=1</code></pre></li>
+<li>If nothing prints, try the full Windows port name: <code>const PRINTER_COM_PORT = '\\\\.\\COM3';</code></li>
+</ol>
+
+<h2 id="dns">6. DNS and router</h2>
+<p>Phones need a name that points to the restaurant. With dynamic DNS you do not run your own DNS server.</p>
+<ol>
+<li>Create a free account at <a href="https://www.noip.com">noip.com</a> and add a hostname such as <code>yourname.ddns.net</code>.</li>
+<li>Install No-IP's Dynamic Update Client on the PC and sign in, so the name follows your changing IP address.</li>
+<li>In the router, give the PC a fixed local address (DHCP reservation). Find the current one with <code>ipconfig</code>.</li>
+<li>Forward <strong>TCP ports 80 and 443</strong> to that address. Do not forward port 3000.</li>
+<li>In Windows Defender Firewall, allow inbound TCP 80 and 443.</li>
+<li>Set <code>PUBLIC_BASE_URL</code> to <code>https://yourname.ddns.net</code>.</li>
+</ol>
+<p class="note">Compare the router's internet (WAN) address with the one a "what is my IP" website shows. If they differ, your provider is sharing the address (CGNAT) and forwarding will not work. Ask for a public IP.</p>
+
+<h2 id="caddy">7. Install and run Caddy</h2>
+<p>Caddy gets a free HTTPS certificate and passes visitors to the app.</p>
+<ol>
+<li>Download Caddy for Windows from <a href="https://caddyserver.com/download">caddyserver.com/download</a>.</li>
+<li>Rename the file to <code>caddy.exe</code> and put it in the project folder.</li>
+<li>Edit the file named <code>Caddyfile</code> (no extension):
+<pre><code>yourname.ddns.net {
+    reverse_proxy localhost:3000
+}</code></pre></li>
+<li>In the project folder run <code>caddy run</code> and leave the window open.</li>
+<li>On a phone using mobile data (not your Wi-Fi), open <code>https://yourname.ddns.net</code>. A message asking you to scan a table QR code means it works.</li>
+</ol>
+
+<h2 id="run">8. Daily use</h2>
+<ol>
+<li>Double-click <code>start.bat</code>. It opens one window for Caddy and one for the server.</li>
+<li>To start with Windows: press Win+R, type <code>shell:startup</code>, and put a <em>shortcut</em> to <code>start.bat</code> there.</li>
+<li>In the admin page, set the number of tables, add categories and dishes with photos, then print the table QR codes.</li>
+<li>Back up <code>database.sqlite</code>, the <code>uploads</code> folder and the sales history files regularly.</li>
+</ol>
+<p class="note">Never put sales files, the database or passwords inside the <code>public</code> folder. Everything there can be downloaded by anyone.</p>
+
+<h2 id="fix">9. Troubleshooting</h2>
+<ul>
+<li><strong>"node is not recognized":</strong> reopen Command Prompt or reinstall Node.js.</li>
+<li><strong>"EADDRINUSE 3000":</strong> the server is already running. Close the other window.</li>
+<li><strong>No HTTPS certificate:</strong> check that the hostname points to your current IP and ports 80 and 443 are forwarded.</li>
+<li><strong>"Invalid table QR code":</strong> the secret or table count changed. Print the codes again.</li>
+<li><strong>Tablet cannot connect:</strong> put it on the same Wi-Fi and use the address shown in the server window.</li>
+</ul>
+</main>
+</body>
+</html>
