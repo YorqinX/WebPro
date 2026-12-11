@@ -19,7 +19,7 @@
 <main>
 <p><a href="../index.html#projects">← Back to portfolio</a></p>
 <h1>Restaurant QR Ordering &amp; POS</h1>
-<p>Guests scan the QR code on their table, order from their phone and call a waiter. Staff see orders live, manage the menu and tables, print kitchen tickets and download sales history. The guest menu works in English, Korean and Uzbek. It runs on the restaurant's own PC with Node.js, SQLite and Caddy.</p>
+<p>Guests scan the QR code on their table, order from their phone and call a waiter. Staff accept or reject each order, manage the menu and tables, print kitchen tickets and download sales history. The guest menu works in English, Korean and Uzbek. It runs on the restaurant's own PC with Node.js, SQLite and Caddy.</p>
 <pre><code>Guest phone → your domain (DNS) → router → Caddy (HTTPS) → Node server (port 3000) → printer</code></pre>
 
 <nav aria-label="Guide sections"><ol>
@@ -44,41 +44,43 @@
 <pre><code>cd C:\restaurantPOS
 node -v
 npm install</code></pre></li>
-<li>Test it with <code>node server.js</code>. The admin page opens in your browser. Press Ctrl+C to stop.</li>
+<li>The folder should contain <code>server.js</code>, <code>package.json</code>, <code>public\index.html</code> and <code>private\admin.html</code>. Create <code>config.json</code> (next section) before the first start.</li>
+<li>Test it with <code>node server.js</code>. The staff login page opens in your browser. Press Ctrl+C to stop.</li>
 </ol>
 
 <h2 id="config">3. Settings: password and address</h2>
-<p>Open <code>server.js</code> in Notepad. The settings are near the top.</p>
-<pre><code>const RESTAURANT_SECRET = 'a-long-random-text';   // used to make table QR codes
-const ADMIN_FILE = 'admin-page-name.html';        // file name inside the public folder
-const ADMIN_USER = 'your-user-name';
-const ADMIN_PASS = 'your-strong-password';
-const PRINTER_COM_PORT = 'COM3';
-const PUBLIC_BASE_URL = 'https://yourname.ddns.net';</code></pre>
+<p>All settings are in <code>config.json</code>, next to <code>server.js</code>. You do not need to edit the code. Create it in Notepad (Save as type: All files):</p>
+<pre><code>{
+  "adminUser": "your-user-name",
+  "newPassword": "a long password, 12+ characters",
+  "publicBaseUrl": "https://yourname.ddns.net",
+  "printerPort": "COM3",
+  "printerBaudRate": 9600
+}</code></pre>
+<p>On start, the server stores only a scrambled form of the password and empties <code>newPassword</code>. It also creates the secret used for the table QR codes. If you skip <code>newPassword</code> on the first run, a random password is shown once in the server window.</p>
 <h3>Change the password</h3>
-<ol><li>Replace the value of <code>ADMIN_PASS</code> (and <code>ADMIN_USER</code> if you like). Use at least 12 characters and do not reuse another password.</li>
-<li>Save the file, then close the server window and start it again.</li>
-<li>Close the browser fully and sign in with the new password.</li></ol>
-<p>After 5 wrong attempts, sign-in is blocked for 15 minutes. Restarting the server clears the block.</p>
-<p class="note">Change <code>RESTAURANT_SECRET</code> once, before printing QR codes. Changing it later makes every printed code stop working.</p>
-<p class="note">If you rename the admin page, rename the file in <code>public</code> and <code>ADMIN_FILE</code> together. The server window shows your password at startup, so keep that screen private.</p>
+<ol><li>Add <code>"newPassword": "your new password"</code> to <code>config.json</code>, or fill in the empty one.</li>
+<li>Save, then restart the server. This also signs out every staff device.</li></ol>
+<p>The staff panel is at <code>/admin</code>. After 5 failed sign-ins it is blocked for 15 minutes.</p>
+<p class="note">Never share or upload <code>config.json</code>. Deleting it creates a new secret, and every printed QR code stops working.</p>
 
 <h2 id="name">4. Rename the restaurant</h2>
 <table><thead><tr><th align="left">File</th><th align="left">What to change</th></tr></thead><tbody>
-<tr><td><code>public/index.html</code></td><td><code>&lt;title&gt;Table Menu&lt;/title&gt;</code> and the <code>digitalMenu</code> text for <code>en</code>, <code>ko</code> and <code>uz</code></td></tr>
-<tr><td>Admin page in <code>public</code></td><td><code>&lt;title&gt;</code> and the <code>pageTitle</code> text for each language</td></tr>
-<tr><td><code>server.js</code></td><td><code>Basic realm="..."</code> (two places), the name in the sign-in box</td></tr>
+<tr><td><code>public\index.html</code></td><td><code>&lt;title&gt;Table Menu&lt;/title&gt;</code> and the <code>digitalMenu</code> text for <code>en</code>, <code>ko</code> and <code>uz</code></td></tr>
+<tr><td><code>private\admin.html</code></td><td><code>&lt;title&gt;</code> and the <code>pageTitle</code> text for each language</td></tr>
+<tr><td><code>server.js</code></td><td>The <code>Staff login</code> heading on the login page</td></tr>
 <tr><td><code>start.bat</code></td><td>The window title in quotes</td></tr>
 </tbody></table>
-<p>Use Find and Replace (Ctrl+H), save as UTF-8, restart the server and refresh the page.</p>
+<p>Use Find and Replace (Ctrl+H), save as UTF-8, then <strong>restart the server</strong> and refresh. The restart matters: the server checks the page scripts when it starts.</p>
 
 <h2 id="printer">5. Kitchen printer</h2>
 <ol>
 <li>Install the printer's Windows driver and connect it.</li>
-<li>Open <strong>Device Manager → Ports (COM &amp; LPT)</strong> and note the port, such as COM3. Put it in <code>PRINTER_COM_PORT</code>.</li>
+<li>Open <strong>Device Manager → Ports (COM &amp; LPT)</strong> and note the port, such as COM3. Put it in <code>printerPort</code> in <code>config.json</code>.</li>
 <li>Match the speed on the printer's self-test slip (this setup uses 9600):
 <pre><code>mode COM3 BAUD=9600 PARITY=n DATA=8 STOP=1</code></pre></li>
-<li>If nothing prints, try the full Windows port name: <code>const PRINTER_COM_PORT = '\\\\.\\COM3';</code></li>
+<li>Accept a test order. If nothing prints, try the full port name: <code>"printerPort": "\\\\.\\COM3"</code></li>
+<li>A failed print shows a red banner in the staff panel, and the order gets a Reprint button.</li>
 </ol>
 
 <h2 id="dns">6. DNS and router</h2>
@@ -89,7 +91,7 @@ const PUBLIC_BASE_URL = 'https://yourname.ddns.net';</code></pre>
 <li>In the router, give the PC a fixed local address (DHCP reservation). Find the current one with <code>ipconfig</code>.</li>
 <li>Forward <strong>TCP ports 80 and 443</strong> to that address. Do not forward port 3000.</li>
 <li>In Windows Defender Firewall, allow inbound TCP 80 and 443.</li>
-<li>Set <code>PUBLIC_BASE_URL</code> to <code>https://yourname.ddns.net</code>.</li>
+<li>Set <code>publicBaseUrl</code> in <code>config.json</code> to <code>https://yourname.ddns.net</code>.</li>
 </ol>
 <p class="note">Compare the router's internet (WAN) address with the one a "what is my IP" website shows. If they differ, your provider is sharing the address (CGNAT) and forwarding will not work. Ask for a public IP.</p>
 
@@ -108,21 +110,33 @@ const PUBLIC_BASE_URL = 'https://yourname.ddns.net';</code></pre>
 
 <h2 id="run">8. Daily use</h2>
 <ol>
-<li>Double-click <code>start.bat</code>. It opens one window for Caddy and one for the server.</li>
+<li>Double-click <code>start.bat</code>. It opens one window for Caddy and one for the server. Keep the PC from sleeping.</li>
 <li>To start with Windows: press Win+R, type <code>shell:startup</code>, and put a <em>shortcut</em> to <code>start.bat</code> there.</li>
-<li>In the admin page, set the number of tables, add categories and dishes with photos, then print the table QR codes.</li>
+<li>Staff panel on the PC: <code>http://localhost:3000/admin</code>. On a tablet: <code>https://yourname.ddns.net/admin</code>. Tap the page once so the browser can play the order sound.</li>
+<li>Set the number of tables, add categories and dishes with photos, then print the table QR codes.</li>
+<li>Press <strong>Accept</strong> to send a new order to the kitchen printer, or <strong>Reject</strong> to refuse it. A table can have at most 3 orders waiting.</li>
 <li>Back up <code>database.sqlite</code>, the <code>uploads</code> folder and the sales history files regularly.</li>
 </ol>
-<p class="note">Never put sales files, the database or passwords inside the <code>public</code> folder. Everything there can be downloaded by anyone.</p>
+<p class="note">Never put sales files, the database or passwords inside the <code>public</code> folder. Everything meant for staff only stays out of it.</p>
 
 <h2 id="fix">9. Troubleshooting</h2>
 <ul>
 <li><strong>"node is not recognized":</strong> reopen Command Prompt or reinstall Node.js.</li>
 <li><strong>"EADDRINUSE 3000":</strong> the server is already running. Close the other window.</li>
+<li><strong>Server will not start after editing settings:</strong> <code>config.json</code> has a typo, such as a missing comma or quote, or the new password is under 12 characters.</li>
 <li><strong>No HTTPS certificate:</strong> check that the hostname points to your current IP and ports 80 and 443 are forwarded.</li>
 <li><strong>"Invalid table QR code":</strong> the secret or table count changed. Print the codes again.</li>
-<li><strong>Tablet cannot connect:</strong> put it on the same Wi-Fi and use the address shown in the server window.</li>
+<li><strong>Tablet cannot connect on local Wi-Fi:</strong> the server only listens on the PC by default. Use the public https address, or add <code>"host": "0.0.0.0"</code> to <code>config.json</code>.</li>
 </ul>
+
+<h2 id="upgrade">Upgrading from an older version</h2>
+<ol>
+<li>Stop the server and copy the whole project folder as a backup.</li>
+<li>Replace <code>server.js</code> and <code>public\index.html</code>, and add the <code>private</code> folder with <code>admin.html</code>.</li>
+<li>Delete the old admin page and any old sales history files from <code>public</code>.</li>
+<li>Create <code>config.json</code> with a new password, start the server and reprint all QR codes.</li>
+</ol>
+
 </main>
 </body>
 </html>
