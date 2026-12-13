@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 10: Portfolio site | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 10 of my Web Programming course: My personal portfolio with HTML, CSS and JavaScript: dark and light themes, sections and animations.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" title="Week 7: Joke server site">W7</a><a href="week8.html" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" aria-current="page" title="Week 10: Portfolio site">W10</a><a href="week11.html" title="Week 11: React components and props">W11</a><a href="week12.html" title="Week 12: React state and effects">W12</a><a href="week13.html" title="Week 13: Forms and React Router">W13</a><a href="week14.html" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 10</p>
+      <h1>Portfolio site</h1>
+      <p class="lead">My personal portfolio with HTML, CSS and JavaScript: dark and light themes, sections and animations.</p>
+      <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>responsive</li><li>themes</li></ul>
+      <div class="stats"><div><strong>1</strong>homework</div></div>
+      <ul class="toc"><li><a href="#w10-1"><span class="num">HW</span>Portfolio website</a></li></ul>
+    </section>
+    <section class="section"><h2>Homework</h2>
+<article class="card" id="w10-1">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Portfolio website</h3></div></div>
+<p class="goal"><b>Goal:</b> A responsive one-page portfolio with a theme toggle, project cards and contact links.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/portfolio/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/portfolio/" target="_blank" rel="noopener"><img src="img/w10-portfolio.jpg" alt="Screenshot of Portfolio website" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/portfolio/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/portfolio" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/portfolio/blob/main/script.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>script.js</code><span class="meta">203 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">(function () {
+  &quot;use strict&quot;;
+
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+
+  /* ---------- Dark / light mode toggle ---------- */
+  var themeBtn = document.getElementById(&quot;theme-toggle&quot;);
+
+  function syncThemeButton() {
+    var isDark = root.getAttribute(&quot;data-theme&quot;) === &quot;dark&quot;;
+    themeBtn.setAttribute(&quot;aria-pressed&quot;, String(!isDark));
+    themeBtn.setAttribute(&quot;aria-label&quot;, isDark ? &quot;Switch to light mode&quot; : &quot;Switch to dark mode&quot;);
+  }
+
+  themeBtn.addEventListener(&quot;click&quot;, function () {
+    var next = root.getAttribute(&quot;data-theme&quot;) === &quot;dark&quot; ? &quot;light&quot; : &quot;dark&quot;;
+    root.setAttribute(&quot;data-theme&quot;, next);
+    try { localStorage.setItem(&quot;theme&quot;, next); } catch (e) {}
+    syncThemeButton();
+    drawChart(1);
+  });
+  syncThemeButton();
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById(&quot;menu-toggle&quot;);
+  var nav = document.getElementById(&quot;site-nav&quot;);
+
+  function setMenu(open) {
+    nav.classList.toggle(&quot;is-open&quot;, open);
+    menuBtn.setAttribute(&quot;aria-expanded&quot;, String(open));
+    menuBtn.setAttribute(&quot;aria-label&quot;, open ? &quot;Close menu&quot; : &quot;Open menu&quot;);
+  }
+  menuBtn.addEventListener(&quot;click&quot;, function () { setMenu(!nav.classList.contains(&quot;is-open&quot;)); });
+  nav.addEventListener(&quot;click&quot;, function (e) { if (e.target.tagName === &quot;A&quot;) setMenu(false); });
+  document.addEventListener(&quot;keydown&quot;, function (e) { if (e.key === &quot;Escape&quot;) setMenu(false); });
+
+  /* ---------- Project filter ---------- */
+  var filters = document.querySelectorAll(&quot;.filter&quot;);
+  var projects = document.querySelectorAll(&quot;.project&quot;);
+  var status = document.getElementById(&quot;filter-status&quot;);
+
+  filters.forEach(function (btn) {
+    btn.addEventListener(&quot;click&quot;, function () {
+      var cat = btn.getAttribute(&quot;data-filter&quot;);
+      var shown = 0;
+      filters.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle(&quot;is-active&quot;, on);
+        b.setAttribute(&quot;aria-pressed&quot;, String(on));
+      });
+      projects.forEach(function (p) {
+        var match = cat === &quot;all&quot; || p.getAttribute(&quot;data-cat&quot;) === cat;
+        p.hidden = !match;
+        if (match) shown++;
+      });
+      status.textContent = &quot;Showing &quot; + shown + &quot; &quot; + (shown === 1 ? &quot;project&quot; : &quot;projects&quot;) + (cat === &quot;all&quot; ? &quot;&quot; : &quot; in &quot; + cat);
+    });
+  });
+
+  /* ---------- Scroll reveal + count-up numbers ---------- */
+  function countUp(el) {
+    var target = parseInt(el.getAttribute(&quot;data-count&quot;), 10);
+    if (reduceMotion) { el.textContent = target; return; }
+    var start = null, dur = 1400;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p &lt; 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var counters = document.querySelectorAll(&quot;[data-count]&quot;);
+  if (&quot;IntersectionObserver&quot; in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add(&quot;is-visible&quot;);
+        entry.target.querySelectorAll(&quot;[data-count]&quot;).forEach(countUp);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(&quot;.reveal&quot;).forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(&quot;.reveal&quot;).forEach(function (el) { el.classList.add(&quot;is-visible&quot;); });
+    counters.forEach(countUp);
+  }
+
+  /* ---------- Highlight current section in nav ---------- */
+  var links = document.querySelectorAll(&quot;.site-nav a&quot;);
+  var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute(&quot;href&quot;)); });
+  if (&quot;IntersectionObserver&quot; in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) {
+          var current = a.getAttribute(&quot;href&quot;) === &quot;#&quot; + entry.target.id;
+          a.classList.toggle(&quot;is-current&quot;, current);
+          if (current) a.setAttribute(&quot;aria-current&quot;, &quot;true&quot;); else a.removeAttribute(&quot;aria-current&quot;);
+        });
+      });
+    }, { rootMargin: &quot;-45% 0px -50% 0px&quot; });
+    sections.forEach(function (s) { if (s) spy.observe(s); });
+  }
+
+  /* ---------- Hero chart (decorative, drawn on canvas) ---------- */
+  var canvas = document.getElementById(&quot;hero-chart&quot;);
+  var ctx = canvas.getContext(&quot;2d&quot;);
+  var points = [];
+
+  // Deterministic pseudo-random series so the chart looks the same on every load
+  (function buildSeries() {
+    var seed = 7, v = 0.35;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i &lt; 70; i++) {
+      v += (rnd() - 0.42) * 0.07;
+      v = Math.max(0.12, Math.min(0.88, v));
+      points.push(v);
+    }
+  })();
+
+  function css(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
+
+  function resize() {
+    var dpr = window.devicePixelRatio || 1;
+    var r = canvas.getBoundingClientRect();
+    canvas.width = r.width * dpr;
+    canvas.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawChart(progress) {
+    var w = canvas.getBoundingClientRect().width;
+    var h = canvas.getBoundingClientRect().height;
+    if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+
+    var accent = css(&quot;--accent&quot;), accent2 = css(&quot;--accent-2&quot;), grid = css(&quot;--border&quot;);
+
+    // horizontal guide lines
+    ctx.strokeStyle = grid; ctx.globalAlpha = 0.45; ctx.lineWidth = 1;
+    for (var g = 1; g &lt; 6; g++) {
+      var gy = (h / 6) * g;
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    var n = Math.max(2, Math.floor(points.length * progress));
+    var padTop = h * 0.15, usable = h * 0.7;
+    function X(i) { return (i / (points.length - 1)) * w; }
+    function Y(i) { return padTop + (1 - points[i]) * usable; }
+
+    // area
+    var area = ctx.createLinearGradient(0, 0, 0, h);
+    area.addColorStop(0, accent); area.addColorStop(1, &quot;transparent&quot;);
+    ctx.globalAlpha = 0.18; ctx.fillStyle = area;
+    ctx.beginPath(); ctx.moveTo(X(0), h);
+    for (var i = 0; i &lt; n; i++) ctx.lineTo(X(i), Y(i));
+    ctx.lineTo(X(n - 1), h); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // line
+    var line = ctx.createLinearGradient(0, 0, w, 0);
+    line.addColorStop(0, accent); line.addColorStop(1, accent2);
+    ctx.strokeStyle = line; ctx.lineWidth = 3; ctx.lineJoin = &quot;round&quot;; ctx.lineCap = &quot;round&quot;;
+    ctx.shadowColor = accent; ctx.shadowBlur = 14;
+    ctx.beginPath();
+    for (var j = 0; j &lt; n; j++) { if (j === 0) ctx.moveTo(X(j), Y(j)); else ctx.lineTo(X(j), Y(j)); }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // end dot
+    ctx.fillStyle = accent2;
+    ctx.beginPath(); ctx.arc(X(n - 1), Y(n - 1), 6, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function animateChart() {
+    if (reduceMotion) { drawChart(1); return; }
+    var start = null, dur = 2600;
+    function frame(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      drawChart(1 - Math.pow(1 - p, 3));
+      if (p &lt; 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var resizeTimer;
+  window.addEventListener(&quot;resize&quot;, function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { resize(); drawChart(1); }, 120);
+  });
+
+  resize();
+  animateChart();
+
+  /* ---------- Footer year ---------- */
+  var year = document.getElementById(&quot;year&quot;);
+  if (year) year.textContent = new Date().getFullYear();
+})();</code></pre></div></details>
+</article>
+</section>
+    <footer class="foot"><a href="week9.html">← Week 9: Performance audit</a><a href="week11.html">Week 11: React components and props →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>

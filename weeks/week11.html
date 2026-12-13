@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 11: React components and props | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 11 of my Web Programming course: Breaking a UI into components and passing data with props: a project gallery with a filter.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" title="Week 7: Joke server site">W7</a><a href="week8.html" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" title="Week 10: Portfolio site">W10</a><a href="week11.html" aria-current="page" title="Week 11: React components and props">W11</a><a href="week12.html" title="Week 12: React state and effects">W12</a><a href="week13.html" title="Week 13: Forms and React Router">W13</a><a href="week14.html" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 11</p>
+      <h1>React components and props</h1>
+      <p class="lead">Breaking a UI into components and passing data with props: a project gallery with a filter.</p>
+      <ul class="chips"><li>React</li><li>components</li><li>props</li><li>map + key</li><li>useState</li></ul>
+      <div class="stats"><div><strong>1</strong>homework</div></div>
+      <ul class="toc"><li><a href="#w11-1"><span class="num">HW</span>Portfolio gallery</a></li></ul>
+    </section>
+    <section class="section"><h2>Homework</h2>
+<article class="card" id="w11-1">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Portfolio gallery</h3></div></div>
+<p class="goal"><b>Goal:</b> Show my projects as cards and filter them by technology.</p>
+<ul class="sub"><li><b>ProjectCard</b> shows one project from its props</li><li><b>ProjectList</b> maps the projects to cards with keys</li><li><b>FilterBar</b> lifts the chosen technology up to App</li></ul>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/portfolio-gallery/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/portfolio-gallery/" target="_blank" rel="noopener"><img src="img/w11-gallery.jpg" alt="Screenshot of Portfolio gallery" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/portfolio-gallery/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/portfolio-gallery" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/portfolio-gallery/blob/main/src/App.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>App.js</code><span class="meta">26 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { useState } from &#x27;react&#x27;;
+import FilterBar from &#x27;./components/FilterBar&#x27;;
+import ProjectList from &#x27;./components/ProjectList&#x27;;
+import projects from &#x27;./data/projects&#x27;;
+import &#x27;./App.css&#x27;;
+
+// Build the filter buttons from the data, so a new technology appears automatically.
+const options = [&#x27;All&#x27;, ...new Set(projects.flatMap((project) =&gt; project.tech))];
+
+function App() {
+  const [selected, setSelected] = useState(&#x27;All&#x27;);
+  const visible =
+    selected === &#x27;All&#x27;
+      ? projects
+      : projects.filter((project) =&gt; project.tech.includes(selected));
+
+  return (
+    &lt;main className=&quot;app&quot;&gt;
+      &lt;h1&gt;Portfolio Gallery&lt;/h1&gt;
+      &lt;FilterBar options={options} selected={selected} onSelect={setSelected} /&gt;
+      &lt;ProjectList projects={visible} /&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default App;</code></pre></div></details>
+<details class="code"><summary>Show code <code>FilterBar.js</code><span class="meta">18 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">function FilterBar({ options, selected, onSelect }) {
+  return (
+    &lt;div className=&quot;filters&quot; role=&quot;group&quot; aria-label=&quot;Filter by technology&quot;&gt;
+      {options.map((option) =&gt; (
+        &lt;button
+          key={option}
+          type=&quot;button&quot;
+          aria-pressed={option === selected}
+          onClick={() =&gt; onSelect(option)}
+        &gt;
+          {option}
+        &lt;/button&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+export default FilterBar;</code></pre></div></details>
+<details class="code"><summary>Show code <code>ProjectList.js</code><span class="meta">13 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import ProjectCard from &#x27;./ProjectCard&#x27;;
+
+function ProjectList({ projects }) {
+  return (
+    &lt;section className=&quot;list&quot; aria-label=&quot;Projects&quot;&gt;
+      {projects.map((project) =&gt; (
+        &lt;ProjectCard key={project.title} {...project} /&gt;
+      ))}
+    &lt;/section&gt;
+  );
+}
+
+export default ProjectList;</code></pre></div></details>
+<details class="code"><summary>Show code <code>ProjectCard.js</code><span class="meta">19 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">function ProjectCard({ title, description, tech, github, demo }) {
+  return (
+    &lt;article className=&quot;card&quot;&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      &lt;p&gt;{description}&lt;/p&gt;
+      &lt;ul className=&quot;tech&quot;&gt;
+        {tech.map((name) =&gt; (
+          &lt;li key={name}&gt;{name}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;div className=&quot;links&quot;&gt;
+        &lt;a href={github}&gt;GitHub&lt;span className=&quot;sr-only&quot;&gt; for {title}&lt;/span&gt;&lt;/a&gt;
+        {demo &amp;&amp; &lt;a href={demo}&gt;Demo&lt;span className=&quot;sr-only&quot;&gt; of {title}&lt;/span&gt;&lt;/a&gt;}
+      &lt;/div&gt;
+    &lt;/article&gt;
+  );
+}
+
+export default ProjectCard;</code></pre></div></details>
+</article>
+</section>
+    <footer class="foot"><a href="week10.html">← Week 10: Portfolio site</a><a href="week12.html">Week 12: React state and effects →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>

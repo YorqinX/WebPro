@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 4: JavaScript and the DOM | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 4 of my Web Programming course: Selecting elements, handling events and changing the page: a counter, dark mode, a to-do list and a live search.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" aria-current="page" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" title="Week 7: Joke server site">W7</a><a href="week8.html" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" title="Week 10: Portfolio site">W10</a><a href="week11.html" title="Week 11: React components and props">W11</a><a href="week12.html" title="Week 12: React state and effects">W12</a><a href="week13.html" title="Week 13: Forms and React Router">W13</a><a href="week14.html" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 4</p>
+      <h1>JavaScript and the DOM</h1>
+      <p class="lead">Selecting elements, handling events and changing the page: a counter, dark mode, a to-do list and a live search.</p>
+      <ul class="chips"><li>querySelector</li><li>addEventListener</li><li>classList</li><li>createElement</li><li>input events</li></ul>
+      <div class="stats"><div><strong>4</strong>exercises</div><div><strong>4</strong>live demos</div></div>
+      <ul class="toc"><li><a href="#w4-1"><span class="num">E1</span>Click counter</a></li><li><a href="#w4-2"><span class="num">E2</span>Dark mode toggle</a></li><li><a href="#w4-3"><span class="num">E3</span>To-do list</a></li><li><a href="#w4-4"><span class="num">E4</span>Student search</a></li></ul>
+    </section>
+    <section class="section"><h2>Class practice</h2>
+<p class="muted">Every demo below is live: try it.</p>
+<article class="card" id="w4-1">
+<div class="card-head"><span class="badge">E1</span><div><h3>Click counter</h3><div class="file">ex1.html</div></div></div>
+<p class="goal"><b>Goal:</b> Count clicks and change the button colour and message after 5 clicks.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week4/ex1.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w4-1" src="../Week4/ex1.html" title="Live demo: Click counter" loading="lazy" style="height:230px"></iframe></div>
+<p class="result"><b>Try it:</b> Click the button 5 times.</p>
+<div class="actions"><a class="btn primary" href="../Week4/ex1.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w4-1">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week4/ex1.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex1.html</code><span class="meta">32 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body style=&quot;font-family:system-ui;padding:24px;text-align:center&quot;&gt;
+  &lt;style&gt;
+    .done { background: #16a34a !important; }
+  &lt;/style&gt;
+
+  &lt;button id=&quot;clicker&quot; style=&quot;
+    padding:14px 32px;font-size:18px;border:none;
+    background:#1a56db;color:white;border-radius:10px;
+    cursor:pointer;transition:background .3s&quot;&gt;
+    Click me!
+  &lt;/button&gt;
+
+  &lt;p id=&quot;count&quot; style=&quot;font-size:32px;font-weight:bold;margin:16px 0&quot;&gt;0&lt;/p&gt;
+  &lt;p id=&quot;message&quot; style=&quot;font-size:16px;color:#666&quot;&gt;Keep clicking...&lt;/p&gt;
+
+  &lt;script&gt;
+    const btn = document.querySelector(&#x27;#clicker&#x27;);
+const countEl = document.querySelector(&#x27;#count&#x27;);
+const msg = document.querySelector(&#x27;#message&#x27;);
+let count = 0;
+
+btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+  count++;
+  countEl.textContent = count;
+  if (count &gt;= 5) {
+    btn.classList.add(&#x27;done&#x27;);
+    msg.textContent = &#x27;🎉 Congratulations! You clicked 5 times!&#x27;;
+  }
+});
+  &lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w4-2">
+<div class="card-head"><span class="badge">E2</span><div><h3>Dark mode toggle</h3><div class="file">ex2.html</div></div></div>
+<p class="goal"><b>Goal:</b> Toggle a dark class on a profile card and switch the button label.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week4/ex2.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w4-2" src="../Week4/ex2.html" title="Live demo: Dark mode toggle" loading="lazy" style="height:340px"></iframe></div>
+<p class="result"><b>Try it:</b> Press the Dark Mode button.</p>
+<div class="actions"><a class="btn primary" href="../Week4/ex2.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w4-2">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week4/ex2.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex2.html</code><span class="meta">42 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body style=&quot;font-family:system-ui;padding:24px;display:flex;justify-content:center&quot;&gt;
+  &lt;style&gt;
+    .card {
+      padding: 24px; border-radius: 16px; width: 260px;
+      background: #f0f4ff; border: 2px solid #c8d4f0;
+      text-align: center; transition: all 0.3s;
+    }
+    .card.dark {
+      background: #1a2340; border-color: #3a4a70;
+      color: white;
+    }
+    .avatar {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: #1a56db; display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 32px; margin-bottom: 12px;
+    }
+    button { padding: 8px 20px; border-radius: 20px; cursor: pointer; border: none; margin-top: 14px; font-weight: bold; }
+  &lt;/style&gt;
+
+  &lt;div id=&quot;card&quot; class=&quot;card&quot;&gt;
+    &lt;div class=&quot;avatar&quot;&gt;👩‍💻&lt;/div&gt;
+    &lt;h2&gt;Yorkinjon&lt;/h2&gt;
+    &lt;p&gt;Web Programming Student&lt;/p&gt;
+    &lt;button id=&quot;toggle-btn&quot;&gt;🌙 Dark Mode&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    const card = document.querySelector(&#x27;#card&#x27;);
+const btn = document.querySelector(&#x27;#toggle-btn&#x27;);
+
+btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+  card.classList.toggle(&#x27;dark&#x27;);
+  if (card.classList.contains(&#x27;dark&#x27;)) {
+    btn.textContent = &#x27;☀️ Light Mode&#x27;;
+  } else {
+    btn.textContent = &#x27;🌙 Dark Mode&#x27;;
+  }
+});
+  &lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w4-3">
+<div class="card-head"><span class="badge">E3</span><div><h3>To-do list</h3><div class="file">ex3.html</div></div></div>
+<p class="goal"><b>Goal:</b> Add tasks with a button or Enter, delete them, and show a message when the list is empty.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week4/ex3.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w4-3" src="../Week4/ex3.html" title="Live demo: To-do list" loading="lazy" style="height:380px"></iframe></div>
+<p class="result"><b>Try it:</b> Type a task and press Enter.</p>
+<div class="actions"><a class="btn primary" href="../Week4/ex3.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w4-3">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week4/ex3.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex3.html</code><span class="meta">58 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body style=&quot;font-family:system-ui;padding:20px;max-width:400px;margin:auto&quot;&gt;
+  &lt;style&gt;
+    h2 { color: #1a56db; }
+    .add-row { display:flex; gap:8px; margin-bottom:14px; }
+    input { flex:1; padding:8px 12px; border:2px solid #c8d4f0; border-radius:8px; font-size:15px; }
+    button { padding:8px 16px; border:none; border-radius:8px; cursor:pointer; font-size:15px; font-weight:bold; }
+    .add-btn { background:#1a56db; color:white; }
+    #todo-list { list-style:none; padding:0; }
+    .todo-item { display:flex; align-items:center; justify-content:space-between;
+      padding:10px 14px; margin-bottom:6px; background:#f0f4ff;
+      border-radius:8px; border:1px solid #c8d4f0; }
+    .del-btn { background:#dc2626; color:white; padding:4px 10px; font-size:12px; border-radius:6px; }
+    #empty-msg { color:#9ca3af; text-align:center; padding:20px; display:none; }
+  &lt;/style&gt;
+
+  &lt;h2&gt;My To-Do List&lt;/h2&gt;
+  &lt;div class=&quot;add-row&quot;&gt;
+    &lt;input id=&quot;todo-input&quot; type=&quot;text&quot; placeholder=&quot;Add a task...&quot;&gt;
+    &lt;button id=&quot;add-btn&quot; class=&quot;add-btn&quot;&gt;+ Add&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;ul id=&quot;todo-list&quot;&gt;&lt;/ul&gt;
+  &lt;p id=&quot;empty-msg&quot;&gt;No tasks yet! Add one above.&lt;/p&gt;
+
+  &lt;script&gt;
+   const input = document.querySelector(&#x27;#todo-input&#x27;);
+const addBtn = document.querySelector(&#x27;#add-btn&#x27;);
+const list = document.querySelector(&#x27;#todo-list&#x27;);
+const emptyMsg = document.querySelector(&#x27;#empty-msg&#x27;);
+
+function updateEmpty() {
+  emptyMsg.style.display = list.children.length === 0 ? &#x27;block&#x27; : &#x27;none&#x27;;
+}
+
+function addTask() {
+  const text = input.value.trim();
+  if (!text) return;
+  const li = document.createElement(&#x27;li&#x27;);
+  li.className = &#x27;todo-item&#x27;;
+  li.innerHTML = `&lt;span&gt;${text}&lt;/span&gt;&lt;button class=&quot;del-btn&quot;&gt;✕&lt;/button&gt;`;
+  list.appendChild(li);
+  input.value = &#x27;&#x27;;
+  updateEmpty();
+}
+
+addBtn.addEventListener(&#x27;click&#x27;, addTask);
+input.addEventListener(&#x27;keydown&#x27;, (e) =&gt; {
+  if (e.key === &#x27;Enter&#x27;) addTask();
+});
+list.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+  if (e.target.classList.contains(&#x27;del-btn&#x27;)) {
+    e.target.closest(&#x27;li&#x27;).remove();
+    updateEmpty();
+  }
+});
+updateEmpty();
+  &lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w4-4">
+<div class="card-head"><span class="badge">E4</span><div><h3>Student search</h3><div class="file">ex4.html</div></div></div>
+<p class="goal"><b>Goal:</b> Filter a list as you type and highlight the matching letters.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week4/ex4.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w4-4" src="../Week4/ex4.html" title="Live demo: Student search" loading="lazy" style="height:420px"></iframe></div>
+<p class="result"><b>Try it:</b> Type "mu" in the search box.</p>
+<div class="actions"><a class="btn primary" href="../Week4/ex4.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w4-4">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week4/ex4.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex4.html</code><span class="meta">54 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;body style=&quot;font-family:system-ui;padding:20px;max-width:420px;margin:auto&quot;&gt;
+  &lt;style&gt;
+    h2 { color: #1a56db; }
+    #search { width:100%; padding:10px 14px; font-size:16px;
+      border:2px solid #1a56db; border-radius:10px; margin-bottom:14px; }
+    .student { padding:10px 14px; margin-bottom:6px; background:#f0f4ff;
+      border-radius:8px; border:1px solid #c8d4f0; font-size:15px; }
+    mark { background: #f7df1e; border-radius: 3px; }
+    #no-results { display:none; color:#9ca3af; text-align:center; padding:20px; }
+  &lt;/style&gt;
+
+  &lt;h2&gt;Student Search&lt;/h2&gt;
+  &lt;input id=&quot;search&quot; type=&quot;text&quot; placeholder=&quot;Search students...&quot;&gt;
+  &lt;div id=&quot;student-list&quot;&gt;
+    &lt;div class=&quot;student&quot; data-name=&quot;Yorkinjon&quot;&gt;Yorkinjon — Web Programming&lt;/div&gt;
+    &lt;div class=&quot;student&quot; data-name=&quot;Mirmuhsin&quot;&gt;Mirmuhsin — Computer Science&lt;/div&gt;
+    &lt;div class=&quot;student&quot; data-name=&quot;Musobek&quot;&gt;Musobek — Software Engineering&lt;/div&gt;
+    &lt;div class=&quot;student&quot; data-name=&quot;Otash&quot;&gt;Otash — Artificial Intelligence&lt;/div&gt;
+    &lt;div class=&quot;student&quot; data-name=&quot;Ilyos&quot;&gt;Ilyos — Data Science&lt;/div&gt;
+    &lt;div class=&quot;student&quot; data-name=&quot;GOD&quot;&gt;GOD — Web Programming&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p id=&quot;no-results&quot;&gt;No students found.&lt;/p&gt;
+
+  &lt;script&gt;
+   const searchInp = document.querySelector(&#x27;#search&#x27;);
+const students = document.querySelectorAll(&#x27;.student&#x27;);
+const noResults = document.querySelector(&#x27;#no-results&#x27;);
+
+searchInp.addEventListener(&#x27;input&#x27;, (e) =&gt; {
+  const term = e.target.value.toLowerCase();
+  let visible = 0;
+  students.forEach(s =&gt; {
+    const name = s.dataset.name.toLowerCase();
+    if (name.includes(term)) {
+      s.style.display = &#x27;&#x27;;
+      visible++;
+      // Bonus: highlight match
+      if (term) {
+        const rx = new RegExp(`(${term})`, &#x27;gi&#x27;);
+        s.innerHTML = s.dataset.name.replace(rx, &#x27;&lt;mark&gt;$1&lt;/mark&gt;&#x27;)
+          + &#x27; — &#x27; + s.textContent.split(&#x27;—&#x27;)[1].trim();
+      } else {
+        s.textContent = s.dataset.name + &#x27; — &#x27;
+          + s.textContent.split(&#x27;—&#x27;)[1].trim();
+      }
+    } else {
+      s.style.display = &#x27;none&#x27;;
+    }
+  });
+  noResults.style.display = visible === 0 ? &#x27;block&#x27; : &#x27;none&#x27;;
+});
+  &lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></div></details>
+</article>
+</section>
+    <footer class="foot"><a href="week3.html">← Week 3: CSS fundamentals</a><a href="week7.html">Week 7: Joke server site →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>

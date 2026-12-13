@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 14: APIs and Node.js | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 14 of my Web Programming course: Fetching data in React with a reusable hook, then running JavaScript on the server with Node.js.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" title="Week 7: Joke server site">W7</a><a href="week8.html" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" title="Week 10: Portfolio site">W10</a><a href="week11.html" title="Week 11: React components and props">W11</a><a href="week12.html" title="Week 12: React state and effects">W12</a><a href="week13.html" title="Week 13: Forms and React Router">W13</a><a href="week14.html" aria-current="page" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 14</p>
+      <h1>APIs and Node.js</h1>
+      <p class="lead">Fetching data in React with a reusable hook, then running JavaScript on the server with Node.js.</p>
+      <ul class="chips"><li>fetch</li><li>useFetch</li><li>AbortController</li><li>Node.js</li><li>http</li><li>fs</li><li>dotenv</li></ul>
+      <div class="stats"><div><strong>5</strong>exercises</div><div><strong>2</strong>challenges</div><div><strong>3</strong>homework</div></div>
+      <ul class="toc"><li><a href="#w14-1"><span class="num">HW</span>GitHub-powered portfolio</a></li><li><a href="#w14-2"><span class="num">HW</span>Repository detail</a></li><li><a href="#w14-3"><span class="num">CH</span>GitHub repository explorer</a></li><li><a href="#w14-4"><span class="num">E1-4</span>Fetch exercises with live demos</a></li><li><a href="#w14-5"><span class="num">LAB</span>Node.js server</a></li><li><a href="#w14-6"><span class="num">CH</span>Student grade calculator</a></li><li><a href="#w14-7"><span class="num">E1</span>What is the main difference between `readFileSync` and `readFile`?</a></li><li><a href="#w14-8"><span class="num">E2</span>What is the difference between `module.exports` and `exports` in CommonJS?</a></li><li><a href="#w14-9"><span class="num">E3</span>Print the names and sizes of all files in the current directory.</a></li><li><a href="#w14-10"><span class="num">E4</span>Why should `node_modules` be added to `.gitignore`?</a></li></ul>
+    </section>
+    <section class="section"><h2>Monday: APIs in React</h2>
+<article class="card" id="w14-1">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>GitHub-powered portfolio</h3></div></div>
+<p class="goal"><b>Goal:</b> A React Router portfolio that reads my repositories, commits and profile from the GitHub API.</p>
+<ul class="sub"><li><b>useFetch</b> handles loading, errors and cancelling</li><li><b>Projects</b> lists repositories with a language filter</li><li><b>About</b> shows my avatar, bio and follower count</li></ul>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/github-portfolio/projects</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/github-portfolio/projects" target="_blank" rel="noopener"><img src="img/w14-projects.jpg" alt="Screenshot of GitHub-powered portfolio" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/github-portfolio/projects" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/github-portfolio" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/github-portfolio/blob/main/src/hooks/useFetch.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>useFetch.js</code><span class="meta">43 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { useEffect, useState } from &#x27;react&#x27;;
+
+const messageFor = (status) =&gt; {
+  if (status === 404) return &#x27;Not found (404). Check the name and try again.&#x27;;
+  if (status === 403 || status === 429) return &#x27;GitHub rate limit reached. Try again later.&#x27;;
+  return `Request failed (HTTP ${status}).`;
+};
+
+// Fetches JSON from a URL. Pass null to fetch nothing.
+function useFetch(url) {
+  const [result, setResult] = useState({ url: null, data: null, error: &#x27;&#x27; });
+
+  useEffect(() =&gt; {
+    if (!url) return undefined;
+    const controller = new AbortController();
+
+    const load = async () =&gt; {
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error(messageFor(res.status));
+        const data = await res.json();
+        setResult({ url, data, error: &#x27;&#x27; });
+      } catch (e) {
+        if (e.name === &#x27;AbortError&#x27;) return;
+        const error = e.name === &#x27;TypeError&#x27; ? &#x27;Network problem. Check your connection.&#x27; : e.message;
+        setResult({ url, data: null, error });
+      }
+    };
+
+    load();
+    return () =&gt; controller.abort();
+  }, [url]);
+
+  // A result for an older URL counts as still loading.
+  const current = result.url === url;
+  return {
+    data: current ? result.data : null,
+    error: current ? result.error : &#x27;&#x27;,
+    loading: Boolean(url) &amp;&amp; !current,
+  };
+}
+
+export default useFetch;</code></pre></div></details>
+<details class="code"><summary>Show code <code>Projects.jsx</code><span class="meta">38 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { useState } from &#x27;react&#x27;;
+import { Link } from &#x27;react-router-dom&#x27;;
+import useFetch from &#x27;../hooks/useFetch&#x27;;
+import Status from &#x27;../Status&#x27;;
+import { API, USER, languagesOf } from &#x27;../github&#x27;;
+
+function Projects() {
+  const { data: repos, loading, error } = useFetch(`${API}/users/${USER}/repos?per_page=100&amp;sort=updated`);
+  const [language, setLanguage] = useState(&#x27;All&#x27;);
+  const visible = (repos || []).filter((r) =&gt; language === &#x27;All&#x27; || r.language === language);
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Projects&lt;/h1&gt;
+      &lt;Status loading={loading} error={error} /&gt;
+      {repos &amp;&amp; (
+        &lt;&gt;
+          &lt;div className=&quot;filters&quot; role=&quot;group&quot; aria-label=&quot;Filter by language&quot;&gt;
+            {[&#x27;All&#x27;, ...languagesOf(repos)].map((name) =&gt; (
+              &lt;button key={name} type=&quot;button&quot; aria-pressed={name === language} onClick={() =&gt; setLanguage(name)}&gt;{name}&lt;/button&gt;
+            ))}
+          &lt;/div&gt;
+          &lt;div className=&quot;grid&quot;&gt;
+            {visible.map((repo) =&gt; (
+              &lt;article className=&quot;card&quot; key={repo.id}&gt;
+                &lt;h2&gt;&lt;Link to={`/projects/${repo.name}`}&gt;{repo.name}&lt;/Link&gt;&lt;/h2&gt;
+                &lt;p&gt;{repo.description || &#x27;No description yet.&#x27;}&lt;/p&gt;
+                &lt;p&gt;★ {repo.stargazers_count} · {repo.language || &#x27;No language&#x27;}&lt;/p&gt;
+              &lt;/article&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/&gt;
+      )}
+    &lt;/&gt;
+  );
+}
+
+export default Projects;</code></pre></div></details>
+</article>
+<article class="card" id="w14-2">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Repository detail</h3></div></div>
+<p class="goal"><b>Goal:</b> Each repository page shows its stats and latest commits: 3, or 5 on request.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/github-portfolio/projects/github-portfolio</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/github-portfolio/projects/github-portfolio" target="_blank" rel="noopener"><img src="img/w14-detail.jpg" alt="Screenshot of Repository detail" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/github-portfolio/projects/github-portfolio" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/github-portfolio" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/github-portfolio/blob/main/src/pages/ProjectDetail.jsx" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ProjectDetail.jsx</code><span class="meta">44 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { Link, useParams, useSearchParams } from &#x27;react-router-dom&#x27;;
+import useFetch from &#x27;../hooks/useFetch&#x27;;
+import Status from &#x27;../Status&#x27;;
+import { API, USER, formatDate } from &#x27;../github&#x27;;
+
+function ProjectDetail() {
+  const { name } = useParams();
+  // ?commits=5 shows 5 commits; anything else shows 3. Kept in the URL so the choice can be shared.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const count = searchParams.get(&#x27;commits&#x27;) === &#x27;5&#x27; ? 5 : 3;
+  const url = `${API}/repos/${USER}/${encodeURIComponent(name)}`;
+  const repo = useFetch(url);
+  const commits = useFetch(`${url}/commits?per_page=${count}`);
+  const toggleCount = () =&gt; setSearchParams(count === 3 ? { commits: &#x27;5&#x27; } : {});
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;{name}&lt;/h1&gt;
+      &lt;Status loading={repo.loading} error={repo.error} /&gt;
+      {repo.data &amp;&amp; (
+        &lt;&gt;
+          &lt;p&gt;{repo.data.description || &#x27;No description yet.&#x27;}&lt;/p&gt;
+          &lt;p&gt;★ {repo.data.stargazers_count} · Forks {repo.data.forks_count} · {repo.data.language || &#x27;No language&#x27;} · Updated {formatDate(repo.data.updated_at)}&lt;/p&gt;
+          &lt;p&gt;&lt;a href={repo.data.html_url}&gt;Open on GitHub&lt;/a&gt;&lt;/p&gt;
+        &lt;/&gt;
+      )}
+      &lt;h2&gt;Last {count} commits&lt;/h2&gt;
+      &lt;button type=&quot;button&quot; onClick={toggleCount}&gt;{count === 3 ? &#x27;Show 5 commits&#x27; : &#x27;Show 3 commits&#x27;}&lt;/button&gt;
+      &lt;Status loading={commits.loading} error={commits.error} /&gt;
+      {commits.data &amp;&amp; (
+        &lt;ul&gt;
+          {commits.data.map((c) =&gt; (
+            &lt;li key={c.sha}&gt;
+              &lt;a href={c.html_url}&gt;{c.commit.message.split(&#x27;\n&#x27;)[0]}&lt;/a&gt; · {formatDate(c.commit.author.date)}
+            &lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      )}
+      &lt;Link to=&quot;/projects&quot;&gt;← Back to projects&lt;/Link&gt;
+    &lt;/&gt;
+  );
+}
+
+export default ProjectDetail;</code></pre></div></details>
+</article>
+<article class="card" id="w14-3">
+<div class="card-head"><span class="badge">CH</span><div><h3>GitHub repository explorer</h3></div></div>
+<p class="goal"><b>Goal:</b> Practice challenge: search any user, show repo cards, handle unknown users and rate limits, filter by language.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/github-portfolio/explorer</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/github-portfolio/explorer" target="_blank" rel="noopener"><img src="img/w14-explorer.jpg" alt="Screenshot of GitHub repository explorer" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/github-portfolio/explorer" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/github-portfolio" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/github-portfolio/blob/main/src/pages/Explorer.jsx" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>Explorer.jsx</code><span class="meta">53 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Week 14 practice challenge: GitHub Repository Explorer
+import { useState } from &#x27;react&#x27;;
+import useFetch from &#x27;../hooks/useFetch&#x27;;
+import Status from &#x27;../Status&#x27;;
+import { API, formatDate, languagesOf } from &#x27;../github&#x27;;
+
+function Explorer() {
+  const [input, setInput] = useState(&#x27;&#x27;);
+  const [username, setUsername] = useState(&#x27;&#x27;);
+  const [language, setLanguage] = useState(&#x27;All&#x27;);
+  const url = username ? `${API}/users/${encodeURIComponent(username)}/repos?per_page=10&amp;sort=updated` : null;
+  const { data: repos, loading, error } = useFetch(url);
+  const visible = (repos || []).filter((r) =&gt; language === &#x27;All&#x27; || r.language === language);
+
+  const submit = (e) =&gt; {
+    e.preventDefault();
+    setUsername(input.trim());
+    setLanguage(&#x27;All&#x27;);
+  };
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;GitHub Repository Explorer&lt;/h1&gt;
+      &lt;form onSubmit={submit}&gt;
+        &lt;label&gt;GitHub username&lt;input value={input} onChange={(e) =&gt; setInput(e.target.value)} /&gt;&lt;/label&gt;
+        &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;Status loading={loading} error={error} /&gt;
+      {repos &amp;&amp; repos.length === 0 &amp;&amp; &lt;p&gt;This user has no public repositories.&lt;/p&gt;}
+      {repos &amp;&amp; repos.length &gt; 0 &amp;&amp; (
+        &lt;&gt;
+          &lt;label&gt;Language
+            &lt;select value={language} onChange={(e) =&gt; setLanguage(e.target.value)}&gt;
+              {[&#x27;All&#x27;, ...languagesOf(repos)].map((name) =&gt; &lt;option key={name}&gt;{name}&lt;/option&gt;)}
+            &lt;/select&gt;
+          &lt;/label&gt;
+          &lt;div className=&quot;grid&quot;&gt;
+            {visible.map((repo) =&gt; (
+              &lt;a className=&quot;card&quot; key={repo.id} href={repo.html_url} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+                &lt;strong&gt;{repo.name}&lt;/strong&gt;
+                &lt;p&gt;{repo.description || &#x27;No description.&#x27;}&lt;/p&gt;
+                &lt;p&gt;⭐ {repo.stargazers_count} · {repo.language || &#x27;No language&#x27;}&lt;/p&gt;
+                &lt;p&gt;Updated {formatDate(repo.updated_at)}&lt;/p&gt;
+              &lt;/a&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/&gt;
+      )}
+    &lt;/&gt;
+  );
+}
+
+export default Explorer;</code></pre></div></details>
+</article>
+<article class="card" id="w14-4">
+<div class="card-head"><span class="badge">E1-4</span><div><h3>Fetch exercises with live demos</h3></div></div>
+<p class="goal"><b>Goal:</b> Four exercises on fetching, each with a working demo.</p>
+<ul class="sub"><li><b>E1:</b> why the useEffect callback cannot be async</li><li><b>E2:</b> fetch a post with loading, error and data states</li><li><b>E3:</b> res.json() vs JSON.parse</li><li><b>E4:</b> check the status code and content type before parsing</li></ul>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/github-portfolio/exercises</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/github-portfolio/exercises" target="_blank" rel="noopener"><img src="img/w14-exercises.jpg" alt="Screenshot of Fetch exercises with live demos" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/github-portfolio/exercises" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/github-portfolio" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/github-portfolio/blob/main/src/pages/Exercises.jsx" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>Exercises.jsx</code><span class="meta">187 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Week 14 practice exercises, each with a live demo.
+import { useEffect, useState } from &#x27;react&#x27;;
+
+const POST_URL = &#x27;https://jsonplaceholder.typicode.com/posts/1&#x27;;
+
+// Exercise 1 demo: an inner async function inside the effect, with a cleanup that aborts.
+function EffectChild({ log }) {
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    log(&#x27;Mounted: effect started the request&#x27;);
+
+    const load = async () =&gt; {
+      try {
+        const res = await fetch(POST_URL, { signal: controller.signal });
+        const data = await res.json();
+        log(`Request finished: &quot;${data.title.slice(0, 30)}...&quot;`);
+      } catch (e) {
+        log(e.name === &#x27;AbortError&#x27; ? &#x27;Request aborted by cleanup&#x27; : `Error: ${e.message}`);
+      }
+    };
+    load();
+
+    return () =&gt; {
+      log(&#x27;Unmounted: cleanup ran&#x27;);
+      controller.abort();
+    };
+  }, [log]);
+
+  return &lt;p&gt;The child component is mounted.&lt;/p&gt;;
+}
+
+function EffectAsync() {
+  const [shown, setShown] = useState(false);
+  const [lines, setLines] = useState([]);
+  const [log] = useState(() =&gt; (line) =&gt; setLines((old) =&gt; [...old, line]));
+
+  return (
+    &lt;div className=&quot;demo&quot;&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setShown((s) =&gt; !s)}&gt;{shown ? &#x27;Unmount&#x27; : &#x27;Mount&#x27;} the component&lt;/button&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setLines([])}&gt;Clear log&lt;/button&gt;
+      {shown &amp;&amp; &lt;EffectChild log={log} /&gt;}
+      &lt;p&gt;Click Mount, then Unmount quickly to see the request get aborted.&lt;/p&gt;
+      &lt;ol aria-live=&quot;polite&quot;&gt;{lines.map((line, i) =&gt; &lt;li key={i}&gt;{line}&lt;/li&gt;)}&lt;/ol&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Exercise 2: fetch post 1 with separate loading, error and data states.
+function PostDetail() {
+  const [post, setPost] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    const load = async () =&gt; {
+      try {
+        const res = await fetch(POST_URL, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        setPost(data);
+      } catch (e) {
+        if (e.name !== &#x27;AbortError&#x27;) setError(e.message);
+      } finally {
+        // An aborted request must not end the loading state of the next one.
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    };
+    load();
+    return () =&gt; controller.abort();
+  }, []);
+
+  if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+  if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;;
+  return &lt;blockquote&gt;{post.title}&lt;/blockquote&gt;;
+}
+
+// Exercise 3 demo: res.json() returns a Promise; JSON.parse works on a string you already have.
+function ParseVsJson() {
+  const [lines, setLines] = useState([]);
+
+  const run = async () =&gt; {
+    const out = [];
+    try {
+      const res = await fetch(POST_URL);
+      const promise = res.json();
+      out.push(`res.json() returned: ${promise instanceof Promise ? &#x27;a Promise&#x27; : typeof promise}`);
+      const fromJson = await promise;
+      out.push(`after await: an ${typeof fromJson} with id ${fromJson.id}`);
+
+      const text = JSON.stringify(fromJson);
+      out.push(`JSON.parse(text) returned straight away: an ${typeof JSON.parse(text)} with id ${JSON.parse(text).id}`);
+
+      try {
+        JSON.parse(&#x27;&lt;html&gt;Not JSON&lt;/html&gt;&#x27;);
+      } catch (e) {
+        out.push(`JSON.parse on HTML throws: ${e.name}`);
+      }
+    } catch (e) {
+      out.push(`Request failed: ${e.message}`);
+    }
+    setLines(out);
+  };
+
+  return (
+    &lt;div className=&quot;demo&quot;&gt;
+      &lt;button type=&quot;button&quot; onClick={run}&gt;Run the comparison&lt;/button&gt;
+      &lt;ul aria-live=&quot;polite&quot;&gt;{lines.map((line) =&gt; &lt;li key={line}&gt;{line}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Exercise 4 demo: check res.status, res.ok and the content-type header before parsing.
+const STATUS_URLS = {
+  &#x27;JSON (200)&#x27;: POST_URL,
+  &#x27;Missing post (404)&#x27;: &#x27;https://jsonplaceholder.typicode.com/posts/999999&#x27;,
+  &#x27;HTML page, not JSON&#x27;: `${process.env.PUBLIC_URL}/index.html`,
+};
+
+function StatusCheck() {
+  const [choice, setChoice] = useState(&#x27;JSON (200)&#x27;);
+  const [report, setReport] = useState(null);
+
+  const check = async () =&gt; {
+    setReport({ lines: [&#x27;Checking...&#x27;] });
+    try {
+      const res = await fetch(STATUS_URLS[choice]);
+      const type = res.headers.get(&#x27;content-type&#x27;) || &#x27;none&#x27;;
+      const lines = [`status: ${res.status}`, `ok: ${res.ok}`, `content-type: ${type}`];
+      if (!res.ok) {
+        lines.push(`Stopped: HTTP error ${res.status}, so the body is not parsed.`);
+      } else if (!type.includes(&#x27;application/json&#x27;)) {
+        lines.push(&#x27;Stopped: the response is not JSON, so res.json() would throw.&#x27;);
+      } else {
+        const data = await res.json();
+        lines.push(`Parsed JSON safely. Title: &quot;${data.title}&quot;`);
+      }
+      setReport({ lines });
+    } catch (e) {
+      setReport({ lines: [`Network error: ${e.message}`] });
+    }
+  };
+
+  return (
+    &lt;div className=&quot;demo&quot;&gt;
+      &lt;label&gt;Request
+        &lt;select value={choice} onChange={(e) =&gt; setChoice(e.target.value)}&gt;
+          {Object.keys(STATUS_URLS).map((name) =&gt; &lt;option key={name}&gt;{name}&lt;/option&gt;)}
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;button type=&quot;button&quot; onClick={check}&gt;Check response&lt;/button&gt;
+      {report &amp;&amp; &lt;ul aria-live=&quot;polite&quot;&gt;{report.lines.map((line) =&gt; &lt;li key={line}&gt;{line}&lt;/li&gt;)}&lt;/ul&gt;}
+    &lt;/div&gt;
+  );
+}
+
+const codeExample = `const res = await fetch(&#x27;/api/data&#x27;);
+console.log(res.status);                      // e.g. 200, 404, 500
+console.log(res.headers.get(&#x27;content-type&#x27;)); // e.g. &quot;application/json&quot;
+if (!res.ok) throw new Error(\`HTTP error: \${res.status}\`);
+const data = await res.json();`;
+
+function Exercises() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Week 14 exercises&lt;/h1&gt;
+
+      &lt;h2&gt;Exercise 1: Why can&#x27;t the useEffect callback be async?&lt;/h2&gt;
+      &lt;p&gt;An async function returns a Promise. React expects the effect to return nothing or a cleanup function, so with a Promise your cleanup never runs. Define an inner async function and call it inside the effect.&lt;/p&gt;
+      &lt;EffectAsync /&gt;
+
+      &lt;h2&gt;Exercise 2: Fetch post #1 and show its title&lt;/h2&gt;
+      &lt;p&gt;The title below comes from JSONPlaceholder, a test API, so it is placeholder Latin text.&lt;/p&gt;
+      &lt;PostDetail /&gt;
+
+      &lt;h2&gt;Exercise 3: JSON.parse(text) vs response.json()&lt;/h2&gt;
+      &lt;p&gt;&lt;code&gt;response.json()&lt;/code&gt; reads the response body and parses it as JSON, and returns a Promise. &lt;code&gt;JSON.parse(text)&lt;/code&gt; synchronously parses a string you already have.&lt;/p&gt;
+      &lt;ParseVsJson /&gt;
+
+      &lt;h2&gt;Exercise 4: Check the status code and content type&lt;/h2&gt;
+      &lt;pre&gt;{codeExample}&lt;/pre&gt;
+      &lt;StatusCheck /&gt;
+    &lt;/&gt;
+  );
+}
+
+export default Exercises;</code></pre></div></details>
+</article>
+</section><section class="section"><h2>Friday: Node.js</h2>
+<article class="card" id="w14-5">
+<div class="card-head"><span class="badge hw">LAB</span><div><h3>Node.js server</h3></div></div>
+<p class="goal"><b>Goal:</b> A server built only with the http module: / says Welcome, /time returns JSON, /data reads a file, anything else is 404.</p>
+<div class="actions"><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/server.js" target="_blank" rel="noopener">server.js on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>server.js</code><span class="meta">32 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">require(&#x27;dotenv&#x27;).config();
+const http = require(&#x27;http&#x27;);
+const fs = require(&#x27;fs/promises&#x27;);
+const path = require(&#x27;path&#x27;);
+
+const PORT = process.env.PORT || 3000;
+
+function send(res, status, body, type = &#x27;text/plain&#x27;) {
+  res.writeHead(status, { &#x27;Content-Type&#x27;: `${type}; charset=utf-8` });
+  res.end(body);
+}
+
+const server = http.createServer(async (req, res) =&gt; {
+  const { pathname } = new URL(req.url, &#x27;http://localhost&#x27;);
+
+  if (req.method !== &#x27;GET&#x27;) return send(res, 404, &#x27;Not Found&#x27;);
+  if (pathname === &#x27;/&#x27;) return send(res, 200, &#x27;Welcome&#x27;);
+  if (pathname === &#x27;/time&#x27;) {
+    return send(res, 200, JSON.stringify({ time: new Date().toISOString() }), &#x27;application/json&#x27;);
+  }
+  if (pathname === &#x27;/data&#x27;) {
+    try {
+      const data = await fs.readFile(path.join(__dirname, &#x27;data.json&#x27;), &#x27;utf8&#x27;);
+      return send(res, 200, data, &#x27;application/json&#x27;);
+    } catch {
+      return send(res, 500, &#x27;Could not read data.json&#x27;);
+    }
+  }
+  return send(res, 404, &#x27;Not Found&#x27;);
+});
+
+server.listen(PORT, () =&gt; console.log(`Server running at http://localhost:${PORT}`));</code></pre></div></details>
+<div class="terminal"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span>Terminal</span></div>
+<pre><code class="nohighlight">$ npm start
+◇ injected env (1) from .env
+Server running at http://localhost:3000
+
+$ curl -i http://localhost:3000/
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+
+Welcome
+
+
+$ curl -i http://localhost:3000/time
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{&quot;time&quot;:&quot;2026-12-13T13:58:10.202Z&quot;}
+
+
+$ curl -i http://localhost:3000/data
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  &quot;course&quot;: &quot;Web Programming&quot;,
+  &quot;week&quot;: 14,
+  &quot;topics&quot;: [&quot;http&quot;, &quot;fs&quot;, &quot;dotenv&quot;]
+}
+
+
+$ curl -i http://localhost:3000/nope
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+
+Not Found</code></pre></div>
+</article>
+<article class="card" id="w14-6">
+<div class="card-head"><span class="badge">CH</span><div><h3>Student grade calculator</h3></div></div>
+<p class="goal"><b>Goal:</b> Practice challenge: read students.json, compute averages and letter grades, write grades.json and print a table.</p>
+<div class="actions"><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/grades.js" target="_blank" rel="noopener">grades.js on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>grades.js</code><span class="meta">26 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">const fs = require(&#x27;fs/promises&#x27;);
+const path = require(&#x27;path&#x27;);
+
+const gradeFor = (avg) =&gt; {
+  if (avg &gt;= 90) return &#x27;A&#x27;;
+  if (avg &gt;= 80) return &#x27;B&#x27;;
+  if (avg &gt;= 70) return &#x27;C&#x27;;
+  if (avg &gt;= 60) return &#x27;D&#x27;;
+  return &#x27;F&#x27;;
+};
+
+async function main() {
+  const text = await fs.readFile(path.join(__dirname, &#x27;students.json&#x27;), &#x27;utf8&#x27;);
+  const results = JSON.parse(text).map(({ name, scores }) =&gt; {
+    const average = scores.reduce((sum, s) =&gt; sum + s, 0) / scores.length;
+    return { name, average: Number(average.toFixed(2)), grade: gradeFor(average) };
+  });
+
+  await fs.writeFile(path.join(__dirname, &#x27;grades.json&#x27;), JSON.stringify(results, null, 2));
+  console.table(results);
+}
+
+main().catch((error) =&gt; {
+  console.error(`Could not calculate grades: ${error.message}`);
+  process.exitCode = 1;
+});</code></pre></div></details>
+<div class="terminal"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span>Terminal</span></div>
+<pre><code class="nohighlight">$ npm run grades
+┌─────────┬──────────┬─────────┬───────┐
+│ (index) │ name     │ average │ grade │
+├─────────┼──────────┼─────────┼───────┤
+│ 0       │ &#x27;김민준&#x27; │ 85      │ &#x27;B&#x27;   │
+│ 1       │ &#x27;이서연&#x27; │ 93.33   │ &#x27;A&#x27;   │
+│ 2       │ &#x27;박지훈&#x27; │ 71.67   │ &#x27;C&#x27;   │
+│ 3       │ &#x27;최수아&#x27; │ 63.67   │ &#x27;D&#x27;   │
+│ 4       │ &#x27;정도윤&#x27; │ 54      │ &#x27;F&#x27;   │
+└─────────┴──────────┴─────────┴───────┘</code></pre></div>
+</article>
+<article class="card" id="w14-7">
+<div class="card-head"><span class="badge">E1</span><div><h3>What is the main difference between `readFileSync` and `readFile`?</h3></div></div>
+<div class="answer"><p><code>readFileSync</code> is synchronous: it blocks the Node.js process until the file is completely read, so all other code waits. <code>readFile</code> (or <code>readFile</code> from <code>fs/promises</code> with <code>await</code>) is asynchronous: it starts the read and returns control to the event loop, so Node can handle other requests while waiting. Use async methods in servers to avoid blocking.</p>
+<p>Code: <a href="ex1-sync-vs-async.js"><code>ex1-sync-vs-async.js</code></a>. Run it with <code>node ex1-sync-vs-async.js</code>.</p></div>
+<div class="actions"><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/ex1-sync-vs-async.js" target="_blank" rel="noopener">ex1-sync-vs-async.js on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex1-sync-vs-async.js</code><span class="meta">18 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Exercise 1: readFileSync blocks, readFile does not.
+// Run: node ex1-sync-vs-async.js
+const fs = require(&#x27;fs&#x27;);
+const path = require(&#x27;path&#x27;);
+
+const file = path.join(__dirname, &#x27;data.json&#x27;);
+
+console.log(&#x27;1. Before readFileSync&#x27;);
+const syncText = fs.readFileSync(file, &#x27;utf8&#x27;); // waits here until the file is read
+console.log(`2. readFileSync finished: ${syncText.length} characters`);
+console.log(&#x27;3. After readFileSync (this line had to wait)&#x27;);
+
+console.log(&#x27;4. Before readFile&#x27;);
+fs.readFile(file, &#x27;utf8&#x27;, (error, asyncText) =&gt; {
+  if (error) return console.error(`readFile failed: ${error.message}`);
+  console.log(`6. readFile callback: ${asyncText.length} characters (runs last)`);
+});
+console.log(&#x27;5. After readFile (runs before the callback, nothing was blocked)&#x27;);</code></pre></div></details>
+<div class="terminal"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span>Terminal</span></div>
+<pre><code class="nohighlight">$ node ex1-sync-vs-async.js
+1. Before readFileSync
+2. readFileSync finished: 86 characters
+3. After readFileSync (this line had to wait)
+4. Before readFile
+5. After readFile (runs before the callback, nothing was blocked)
+6. readFile callback: 86 characters (runs last)</code></pre></div>
+</article>
+<article class="card" id="w14-8">
+<div class="card-head"><span class="badge">E2</span><div><h3>What is the difference between `module.exports` and `exports` in CommonJS?</h3></div></div>
+<div class="answer"><p><code>exports</code> is a reference to <code>module.exports</code>, so <code>exports.add = (a, b) =&gt; a + b</code> works. Reassigning <code>exports</code> directly (<code>exports = function () {}</code>) breaks the reference and nothing gets exported. To export a single value, use <code>module.exports = ...</code>.</p>
+<p>Code: <a href="ex2-math.js"><code>ex2-math.js</code></a> adds to <code>exports</code> (works), <a href="ex2-greet.js"><code>ex2-greet.js</code></a> reassigns <code>exports</code> (exports nothing), and <a href="ex2-exports.js"><code>ex2-exports.js</code></a> requires both. Run it with <code>node ex2-exports.js</code>.</p></div>
+<div class="actions"><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/ex2-math.js" target="_blank" rel="noopener">ex2-math.js on GitHub ↗</a><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/ex2-greet.js" target="_blank" rel="noopener">ex2-greet.js on GitHub ↗</a><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/ex2-exports.js" target="_blank" rel="noopener">ex2-exports.js on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex2-math.js</code><span class="meta">4 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Exercise 2a: adding properties to `exports` works,
+// because `exports` and `module.exports` point to the same object.
+exports.add = (a, b) =&gt; a + b;
+exports.multiply = (a, b) =&gt; a * b;</code></pre></div></details>
+<details class="code"><summary>Show code <code>ex2-greet.js</code><span class="meta">8 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Exercise 2b: reassigning `exports` breaks the link to `module.exports`.
+// This function is NOT exported. require() still returns module.exports, which is an empty object.
+exports = function greet(name) {
+  return `Hello, ${name}!`;
+};
+
+// The correct way to export a single function would be:
+// module.exports = function greet(name) { return `Hello, ${name}!`; };</code></pre></div></details>
+<details class="code"><summary>Show code <code>ex2-exports.js</code><span class="meta">11 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Exercise 2: module.exports vs exports
+// Run: node ex2-exports.js
+const math = require(&#x27;./ex2-math&#x27;);
+const greet = require(&#x27;./ex2-greet&#x27;);
+
+console.log(&#x27;ex2-math.js exported:&#x27;, math);
+console.log(&#x27;math.add(2, 3) =&#x27;, math.add(2, 3));
+console.log(&#x27;math.multiply(4, 5) =&#x27;, math.multiply(4, 5));
+
+console.log(&#x27;ex2-greet.js exported:&#x27;, greet);
+console.log(&#x27;typeof greet =&#x27;, typeof greet, &#x27;(the function was lost when exports was reassigned)&#x27;);</code></pre></div></details>
+<div class="terminal"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span>Terminal</span></div>
+<pre><code class="nohighlight">$ node ex2-exports.js
+ex2-math.js exported: { add: [Function (anonymous)], multiply: [Function (anonymous)] }
+math.add(2, 3) = 5
+math.multiply(4, 5) = 20
+ex2-greet.js exported: {}
+typeof greet = object (the function was lost when exports was reassigned)</code></pre></div>
+</article>
+<article class="card" id="w14-9">
+<div class="card-head"><span class="badge">E3</span><div><h3>Print the names and sizes of all files in the current directory.</h3></div></div>
+<div class="answer"><p>See <a href="list-files.js"><code>list-files.js</code></a>. Run it with <code>node list-files.js</code>.</p></div>
+<div class="actions"><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/list-files.js" target="_blank" rel="noopener">list-files.js on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>list-files.js</code><span class="meta">15 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Exercise 3: print the name and size of every file in the current directory
+const fs = require(&#x27;fs/promises&#x27;);
+const path = require(&#x27;path&#x27;);
+
+async function listFiles() {
+  const files = await fs.readdir(&#x27;.&#x27;);
+  for (const file of files) {
+    const stat = await fs.stat(path.join(&#x27;.&#x27;, file));
+    if (stat.isFile()) {
+      console.log(`${file}: ${stat.size} bytes`);
+    }
+  }
+}
+
+listFiles();</code></pre></div></details>
+<div class="terminal"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span>Terminal</span></div>
+<pre><code class="nohighlight">$ node list-files.js
+.env.example: 10 bytes
+.gitignore: 31 bytes
+README.md: 220 bytes
+data.json: 86 bytes
+ex1-sync-vs-async.js: 780 bytes
+ex2-exports.js: 443 bytes
+ex2-greet.js: 369 bytes
+ex2-math.js: 189 bytes
+exercises.md: 1313 bytes
+grades.js: 803 bytes
+grades.json: 361 bytes
+list-files.js: 397 bytes
+package-lock.json: 718 bytes
+package.json: 293 bytes
+server.js: 1069 bytes
+students.json: 258 bytes</code></pre></div>
+</article>
+<article class="card" id="w14-10">
+<div class="card-head"><span class="badge">E4</span><div><h3>Why should `node_modules` be added to `.gitignore`?</h3></div></div>
+<div class="answer"><p>It can contain a very large number of files, it can be recreated with <code>npm install</code> from <code>package.json</code>, and committing it makes the repository large and slow to clone. It may also contain platform-specific binaries that differ between operating systems.</p>
+<p>See <a href=".gitignore"><code>.gitignore</code></a>. Terminal output for all four exercises is in <a href="OUTPUT.md">OUTPUT.md</a>.</p></div>
+<div class="terminal"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span>Terminal</span></div>
+<pre><code class="nohighlight">$ cat .gitignore
+node_modules/
+.env
+grades.json</code></pre></div>
+</article>
+</section>
+    <footer class="foot"><a href="week13.html">← Week 13: Forms and React Router</a><a href="week15.html">Week 15: Express →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>

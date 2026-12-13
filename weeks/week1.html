@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 1: HTML basics | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 1 of my Web Programming course: My first web pages: headings, text formatting, images, links, lists and a navigation menu.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" aria-current="page" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" title="Week 7: Joke server site">W7</a><a href="week8.html" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" title="Week 10: Portfolio site">W10</a><a href="week11.html" title="Week 11: React components and props">W11</a><a href="week12.html" title="Week 12: React state and effects">W12</a><a href="week13.html" title="Week 13: Forms and React Router">W13</a><a href="week14.html" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 1</p>
+      <h1>HTML basics</h1>
+      <p class="lead">My first web pages: headings, text formatting, images, links, lists and a navigation menu.</p>
+      <ul class="chips"><li>HTML</li><li>headings</li><li>img</li><li>a</li><li>ul / ol</li><li>nav</li></ul>
+      <div class="stats"><div><strong>8</strong>exercises</div><div><strong>8</strong>live demos</div></div>
+      <ul class="toc"><li><a href="#w1-1"><span class="num">E1</span>Hello, Gachon!</a></li><li><a href="#w1-2"><span class="num">E2</span>My hobby page</a></li><li><a href="#w1-3"><span class="num">E3</span>Navigation menu</a></li><li><a href="#w1-4"><span class="num">E4</span>Images and alt text</a></li><li><a href="#w1-5"><span class="num">E5</span>Profile page</a></li><li><a href="#w1-6"><span class="num">E6</span>Fix the broken page</a></li><li><a href="#w1-7"><span class="num">E7</span>Recipe page</a></li><li><a href="#w1-8"><span class="num">E8</span>My favourites</a></li></ul>
+    </section>
+    <section class="section"><h2>Class practice</h2>
+<p class="muted">Small pages that each practise one group of HTML tags.</p>
+<article class="card" id="w1-1">
+<div class="card-head"><span class="badge">E1</span><div><h3>Hello, Gachon!</h3><div class="file">exercise 1.html</div></div></div>
+<p class="goal"><b>Goal:</b> Create the smallest valid HTML page with a title and one heading.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week1/exercise 1.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w1-1" src="../Week1/exercise%201.html" title="Live demo: Hello, Gachon!" loading="lazy" style="height:120px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week1/exercise%201.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w1-1">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week1/exercise%201.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>exercise 1.html</code><span class="meta">11 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;My first Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, Gachon!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w1-2">
+<div class="card-head"><span class="badge">E2</span><div><h3>My hobby page</h3><div class="file">exercise 2.html</div></div></div>
+<p class="goal"><b>Goal:</b> Use heading levels to outline a page about a hobby.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week1/exercise 2.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w1-2" src="../Week1/exercise%202.html" title="Live demo: My hobby page" loading="lazy" style="height:260px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week1/exercise%202.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w1-2">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week1/exercise%202.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>exercise 2.html</code><span class="meta">14 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;My Hobby&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Write your content here --&gt;
+&lt;h1&gt;Playing counter strike&lt;h1&gt;
+&lt;h2&gt;Why i love it&lt;h2&gt;
+&lt;h2&gt;How to start&lt;h2&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w1-3">
+<div class="card-head"><span class="badge">E3</span><div><h3>Navigation menu</h3><div class="file">exercise 3.html</div></div></div>
+<p class="goal"><b>Goal:</b> Build a site navigation with nav, an unordered list and links.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week1/exercise 3.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w1-3" src="../Week1/exercise%203.html" title="Live demo: Navigation menu" loading="lazy" style="height:200px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week1/exercise%203.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w1-3">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week1/exercise%203.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>exercise 3.html</code><span class="meta">19 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Navigation&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+ &lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;/about&quot;&gt;About Me&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;/contact&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+     &lt;li&gt;&lt;a href=&quot;/&quot;&gt;My Projects&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;/&quot;&gt;Skills&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w1-4">
+<div class="card-head"><span class="badge">E4</span><div><h3>Images and alt text</h3><div class="file">ex4.html</div></div></div>
+<p class="goal"><b>Goal:</b> Add an image with width, height and alt text, and see what a broken image shows.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week1/ex4.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w1-4" src="../Week1/ex4.html" title="Live demo: Images and alt text" loading="lazy" style="height:420px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week1/ex4.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w1-4">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week1/ex4.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex4.html</code><span class="meta">19 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Image Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;My Campus Photo&lt;/h1&gt;
+  &lt;img src=&quot;https://i.namu.wiki/i/jRnEkQEkTpi2Q73O9NYh2GoQbVqALR0UMtTfdWASa9bt9cHre8xa5a9QhO0NR8kAWYQN3O4rqhJa9EyRmp1Q0w.webp&quot;
+     alt=&quot;University students collaborating on laptops in a bright study room&quot;
+     width=&quot;400&quot; height=&quot;300&quot;&gt;
+
+&lt;!-- Broken image shows alt text --&gt;
+&lt;img src=&quot;broken-link.jpg&quot;
+     alt=&quot;This text appears when image fails to load&quot;
+     width=&quot;300&quot; height=&quot;200&quot;&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w1-5">
+<div class="card-head"><span class="badge">E5</span><div><h3>Profile page</h3><div class="file">ex5.html</div></div></div>
+<p class="goal"><b>Goal:</b> Combine an image, strong and em text, a skills list, an external link and a footer.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week1/ex5.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w1-5" src="../Week1/ex5.html" title="Live demo: Profile page" loading="lazy" style="height:520px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week1/ex5.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w1-5">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week1/ex5.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex5.html</code><span class="meta">30 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Yorkinjon — Profile&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Yorkinjon&lt;/h1&gt;
+  &lt;img src=&quot;https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkY-Q6zG4Kq4bZTILw_mdbCcU_29UR6S1mp1nG8jJ8Sg&amp;s=10/200/200&quot;
+       alt=&quot;Yorkin, Business student at Gachon University&quot;
+       width=&quot;200&quot; height=&quot;200&quot;&gt;
+  &lt;p&gt;I am a &lt;strong&gt;third-year Accounting student&lt;/strong&gt; at
+     Gachon University, passionate about &lt;em&gt;Finance&lt;/em&gt;
+     and obtaining relevant certificates.&lt;/p&gt;
+  &lt;h2&gt;My Skills&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Management Accounting&lt;/li&gt;
+    &lt;li&gt;Python — data analysis&lt;/li&gt;
+    &lt;li&gt;Financial Accounting&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;a href=&quot;https://www.gachon.ac.kr&quot;
+     target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+    Gachon University
+  &lt;/a&gt;
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Yorkinjon&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w1-6">
+<div class="card-head"><span class="badge">E6</span><div><h3>Fix the broken page</h3><div class="file">ex6.html</div></div></div>
+<p class="goal"><b>Goal:</b> Find and fix the mistakes in a page with unclosed tags and missing attributes.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week1/ex6.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w1-6" src="../Week1/ex6.html" title="Live demo: Fix the broken page" loading="lazy" style="height:300px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week1/ex6.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w1-6">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week1/ex6.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex6.html</code><span class="meta">18 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Fixed Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;My Blog&lt;/h1&gt;           
+  &lt;p&gt;Welcome! I write about &lt;b&gt;web development&lt;/b&gt;.&lt;/p&gt;  
+  &lt;p&gt;See my &lt;a href=&quot;https://github.com&quot;&gt;GitHub&lt;/a&gt;&lt;/p&gt;  
+  &lt;img src=&quot;photo.jpg&quot; alt=&quot;My profile photo&quot;&gt;           
+  &lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;               
+    &lt;li&gt;JavaScript&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w1-7">
+<div class="card-head"><span class="badge">E7</span><div><h3>Recipe page</h3><div class="file">ex7.html</div></div></div>
+<p class="goal"><b>Goal:</b> Use an unordered list for ingredients and an ordered list for steps.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week1/ex7.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w1-7" src="../Week1/ex7.html" title="Live demo: Recipe page" loading="lazy" style="height:430px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week1/ex7.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w1-7">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week1/ex7.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex7.html</code><span class="meta">26 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Noodle&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Noodle Recipe&lt;/h1&gt;
+  &lt;h2&gt;What You Need&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;500 grams of wheat&lt;/li&gt;
+    &lt;li&gt;eggs&lt;/li&gt;
+    &lt;li&gt;meat&lt;/li&gt;
+    &lt;li&gt;green plant&lt;/li&gt;
+    &lt;li&gt;Gochujang&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h2&gt;Steps&lt;/h2&gt;
+  &lt;ol&gt;
+    &lt;li&gt;make a flour&lt;/li&gt;
+    &lt;li&gt;boil the flour&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Warning: use medium heat&lt;/strong&gt; when boiling the noodle.&lt;/li&gt;
+    &lt;li&gt;Place noodle in a bowl; arrange vegetables and egg on top.&lt;/li&gt;
+    &lt;li&gt;Add &lt;em&gt;gochujang&lt;/em&gt; and sesame oil, then egg on top of it.&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w1-8">
+<div class="card-head"><span class="badge">E8</span><div><h3>My favourites</h3><div class="file">ex8.html</div></div></div>
+<p class="goal"><b>Goal:</b> Three cards for a favourite book, film and website, each with an image and a link.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week1/ex8.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w1-8" src="../Week1/ex8.html" title="Live demo: My favourites" loading="lazy" style="height:560px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week1/ex8.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w1-8">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week1/ex8.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex8.html</code><span class="meta">43 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;My Favourites&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;My Favourites&lt;/h1&gt;
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h2&gt;Favourite Book: Master and Margarita&lt;/h2&gt;
+    &lt;img src=&quot;https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1439419734i/25716554.jpg&quot;
+         alt=&quot;Master and Margaret book&quot;
+         width=&quot;300&quot; height=&quot;200&quot;&gt;
+    &lt;p&gt;Mikhail Bulgakov&lt;em&gt;Master and Margarita&lt;/em&gt; Introduced me to dark fantasy.
+       It shows that &lt;strong&gt;love is free and forever&lt;/strong&gt;.&lt;/p&gt;
+    &lt;a href=&quot;https://en.wikipedia.org/wiki/The_Master_and_Margarita&quot;
+       target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Read more on Wikipedia&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h2&gt;Favourite Film: The Great Gatsby 2013&lt;/h2&gt;
+    &lt;img src=&quot;https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG_J1IoA84O5x6TMpIlZBgCocz8ZTwyEqANFN9zPMfikujqrB-lRNzpq4&amp;s=10&quot;
+         alt=&quot;1900s WW1 in USA&quot;
+         width=&quot;300&quot; height=&quot;200&quot;&gt;
+    &lt;p&gt;Lionardo Dicaprio&#x27;s&lt;em&gt;The Great Gatsby&lt;/em&gt; is a masterpiece of tragic love story.
+       It is the &lt;strong&gt;first romantic film that i loved&lt;/strong&gt;.&lt;/p&gt;
+    &lt;a href=&quot;https://en.wikipedia.org/wiki/The_Great_Gatsby_(2013_film)&quot;
+       target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Read more on Wikipedia&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h2&gt;Favourite Website: GG deals&lt;/h2&gt;
+    &lt;img src=&quot;https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjJ2df0Vx_hYf1rdQt1SPq-16SeEvxY6niTuduvRts5A&amp;s=10&quot;
+         alt=&quot;game purchase site&quot;
+         width=&quot;300&quot; height=&quot;200&quot;&gt;
+    &lt;p&gt;GG deals is &lt;em&gt;the cheapest&lt;/em&gt; site to buy games.
+       It covers &lt;strong&gt;ps, computer and nintendo switches&lt;/strong&gt; with all games available.&lt;/p&gt;
+    &lt;a href=&quot;https://gg.deals/&quot;
+       target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Visit MDN Web Docs&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+</section>
+    <footer class="foot"><span></span><a href="week2.html">Week 2: Semantic HTML →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 12: React state and effects | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 12 of my Web Programming course: useState for interactive UI and useEffect for side effects and fetching, with cleanup.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" title="Week 7: Joke server site">W7</a><a href="week8.html" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" title="Week 10: Portfolio site">W10</a><a href="week11.html" title="Week 11: React components and props">W11</a><a href="week12.html" aria-current="page" title="Week 12: React state and effects">W12</a><a href="week13.html" title="Week 13: Forms and React Router">W13</a><a href="week14.html" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 12</p>
+      <h1>React state and effects</h1>
+      <p class="lead">useState for interactive UI and useEffect for side effects and fetching, with cleanup.</p>
+      <ul class="chips"><li>useState</li><li>lifting state</li><li>useEffect</li><li>fetch</li><li>cleanup</li></ul>
+      <div class="stats"><div><strong>2</strong>exercises</div><div><strong>2</strong>challenges</div><div><strong>2</strong>homework</div></div>
+      <ul class="toc"><li><a href="#w12-1"><span class="num">HW</span>Campus shop cart</a></li><li><a href="#w12-2"><span class="num">E1-3</span>State exercises</a></li><li><a href="#w12-3"><span class="num">CH</span>Shopping cart counter</a></li><li><a href="#w12-4"><span class="num">HW</span>Weather dashboard</a></li><li><a href="#w12-5"><span class="num">E1-3</span>Effect exercises</a></li><li><a href="#w12-6"><span class="num">CH</span>GitHub user lookup</a></li></ul>
+    </section>
+    <section class="section"><h2>Monday: state</h2>
+<article class="card" id="w12-1">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Campus shop cart</h3></div></div>
+<p class="goal"><b>Goal:</b> Add and remove products, change quantities, and compute the total from state.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/shopping-cart/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/shopping-cart/" target="_blank" rel="noopener"><img src="img/w12-cart.jpg" alt="Screenshot of Campus shop cart" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/shopping-cart/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/shopping-cart" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/shopping-cart/blob/main/src/components/ShoppingCart.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ShoppingCart.js</code><span class="meta">32 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { useState } from &#x27;react&#x27;;
+import products from &#x27;../products&#x27;;
+import ProductList from &#x27;./ProductList&#x27;;
+import Cart from &#x27;./Cart&#x27;;
+
+function ShoppingCart() {
+  // State lives here because both the product list and the cart use it.
+  const [cart, setCart] = useState([]);
+
+  const addItem = (product) =&gt;
+    setCart((prev) =&gt; [...prev, { ...product, quantity: 1 }]);
+
+  const removeItem = (id) =&gt;
+    setCart((prev) =&gt; prev.filter((item) =&gt; item.id !== id));
+
+  // Going below 1 removes the item from the cart.
+  const changeQuantity = (id, change) =&gt;
+    setCart((prev) =&gt;
+      prev
+        .map((item) =&gt; (item.id === id ? { ...item, quantity: item.quantity + change } : item))
+        .filter((item) =&gt; item.quantity &gt; 0)
+    );
+
+  return (
+    &lt;div className=&quot;layout&quot;&gt;
+      &lt;ProductList products={products} cart={cart} onAdd={addItem} onRemove={removeItem} /&gt;
+      &lt;Cart cart={cart} onChangeQuantity={changeQuantity} onRemove={removeItem} /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default ShoppingCart;</code></pre></div></details>
+</article>
+<article class="card" id="w12-2">
+<div class="card-head"><span class="badge">E1-3</span><div><h3>State exercises</h3></div></div>
+<p class="goal"><b>Goal:</b> Three small components that each practise one state pattern.</p>
+<ul class="sub"><li><b>Show and hide:</b> a boolean toggles the details</li><li><b>Task list:</b> add items to an array in state</li><li><b>Score board:</b> scores live in the parent so it can add them up</li></ul>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/shopping-cart/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/shopping-cart/" target="_blank" rel="noopener"><img src="img/w12-mon-exercises.jpg" alt="Screenshot of State exercises" loading="lazy"></a></div>
+<p class="result">In the live app, open the <b>Exercises</b> tab.</p>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/shopping-cart/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/shopping-cart" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/shopping-cart/blob/main/src/week12/Exercises.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>Exercises.js</code><span class="meta">81 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Week 12, Monday class: practice exercises
+import { useState } from &#x27;react&#x27;;
+
+function ToggleDetail() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  return (
+    &lt;div&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setIsVisible((prev) =&gt; !prev)}&gt;
+        {isVisible ? &#x27;Hide details&#x27; : &#x27;Show details&#x27;}
+      &lt;/button&gt;
+      {isVisible &amp;&amp; &lt;p&gt;React state enables dynamic UIs without page reloads.&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+
+function TaskList() {
+  const [tasks, setTasks] = useState([]);
+  const [input, setInput] = useState(&#x27;&#x27;);
+
+  function addTask() {
+    if (!input.trim()) return;
+    setTasks((prev) =&gt; [...prev, { id: Date.now(), text: input.trim() }]);
+    setInput(&#x27;&#x27;);
+  }
+
+  function removeTask(id) {
+    setTasks((prev) =&gt; prev.filter((t) =&gt; t.id !== id));
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;input aria-label=&quot;New task&quot; value={input} onChange={(e) =&gt; setInput(e.target.value)} placeholder=&quot;New task&quot; /&gt;
+      &lt;button type=&quot;button&quot; onClick={addTask}&gt;Add&lt;/button&gt;
+      &lt;ul&gt;
+        {tasks.map((task) =&gt; (
+          &lt;li key={task.id}&gt;
+            {task.text}{&#x27; &#x27;}
+            &lt;button type=&quot;button&quot; aria-label={`Remove ${task.text}`} onClick={() =&gt; removeTask(task.id)}&gt;✕&lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+
+function PlayerScore({ name, score, onIncrement, onDecrement }) {
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;{name}: {score}&lt;/h3&gt;
+      &lt;button type=&quot;button&quot; aria-label={`Decrease ${name}`} onClick={onDecrement}&gt;−&lt;/button&gt;
+      &lt;button type=&quot;button&quot; aria-label={`Increase ${name}`} onClick={onIncrement}&gt;+&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+// The scores live in the parent so it can add them up.
+function ScoreBoard() {
+  const [p1, setP1] = useState(0);
+  const [p2, setP2] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;PlayerScore name=&quot;Player 1&quot; score={p1} onIncrement={() =&gt; setP1((p) =&gt; p + 1)} onDecrement={() =&gt; setP1((p) =&gt; p - 1)} /&gt;
+      &lt;PlayerScore name=&quot;Player 2&quot; score={p2} onIncrement={() =&gt; setP2((p) =&gt; p + 1)} onDecrement={() =&gt; setP2((p) =&gt; p - 1)} /&gt;
+      &lt;h2&gt;Total: {p1 + p2}&lt;/h2&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Exercises() {
+  return (
+    &lt;&gt;
+      &lt;section&gt;&lt;h2&gt;1. Show and hide&lt;/h2&gt;&lt;ToggleDetail /&gt;&lt;/section&gt;
+      &lt;section&gt;&lt;h2&gt;2. Task list&lt;/h2&gt;&lt;TaskList /&gt;&lt;/section&gt;
+      &lt;section&gt;&lt;h2&gt;3. Score board&lt;/h2&gt;&lt;ScoreBoard /&gt;&lt;/section&gt;
+    &lt;/&gt;
+  );
+}
+
+export default Exercises;</code></pre></div></details>
+</article>
+<article class="card" id="w12-3">
+<div class="card-head"><span class="badge">CH</span><div><h3>Shopping cart counter</h3></div></div>
+<p class="goal"><b>Goal:</b> Practice challenge: plus and minus buttons per item and a running total.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/shopping-cart/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/shopping-cart/" target="_blank" rel="noopener"><img src="img/w12-mon-challenge.jpg" alt="Screenshot of Shopping cart counter" loading="lazy"></a></div>
+<p class="result">In the live app, open the <b>Challenge</b> tab.</p>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/shopping-cart/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/shopping-cart" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/shopping-cart/blob/main/src/week12/ShoppingCart.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ShoppingCart.js</code><span class="meta">37 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Week 12, Monday class: practice challenge
+import { useState } from &#x27;react&#x27;;
+import { won } from &#x27;../format&#x27;;
+
+const items = [
+  { id: 1, name: &#x27;커피&#x27;, price: 4500 },
+  { id: 2, name: &#x27;샌드위치&#x27;, price: 7000 },
+  { id: 3, name: &#x27;물&#x27;, price: 1000 },
+];
+
+function ShoppingCart() {
+  // Item id -&gt; quantity, for example { 1: 2, 3: 1 }
+  const [quantities, setQuantities] = useState({});
+
+  const change = (id, step) =&gt;
+    setQuantities((prev) =&gt; ({ ...prev, [id]: Math.max(0, (prev[id] || 0) + step) }));
+
+  const total = items.reduce((sum, item) =&gt; sum + item.price * (quantities[item.id] || 0), 0);
+
+  return (
+    &lt;div&gt;
+      &lt;ul&gt;
+        {items.map((item) =&gt; (
+          &lt;li key={item.id}&gt;
+            {item.name} ({won(item.price)}){&#x27; &#x27;}
+            &lt;button type=&quot;button&quot; aria-label={`Decrease ${item.name}`} onClick={() =&gt; change(item.id, -1)}&gt;−&lt;/button&gt;{&#x27; &#x27;}
+            {quantities[item.id] || 0}{&#x27; &#x27;}
+            &lt;button type=&quot;button&quot; aria-label={`Increase ${item.name}`} onClick={() =&gt; change(item.id, 1)}&gt;+&lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;p className=&quot;total&quot;&gt;Total: {won(total)}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default ShoppingCart;</code></pre></div></details>
+</article>
+</section><section class="section"><h2>Friday: effects</h2>
+<article class="card" id="w12-4">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Weather dashboard</h3></div></div>
+<p class="goal"><b>Goal:</b> Current weather by city, coordinates or my location, using the Open-Meteo API.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/weather-dashboard/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/weather-dashboard/" target="_blank" rel="noopener"><img src="img/w12-weather.jpg" alt="Screenshot of Weather dashboard" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/weather-dashboard/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/weather-dashboard" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/weather-dashboard/blob/main/src/api.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>api.js</code><span class="meta">43 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">const FORECAST = &#x27;https://api.open-meteo.com/v1/forecast&#x27;;
+const GEOCODING = &#x27;https://geocoding-api.open-meteo.com/v1/search&#x27;;
+
+const DESCRIPTIONS = {
+  0: &#x27;Clear sky&#x27;, 1: &#x27;Mainly clear&#x27;, 2: &#x27;Partly cloudy&#x27;, 3: &#x27;Overcast&#x27;,
+  45: &#x27;Fog&#x27;, 48: &#x27;Freezing fog&#x27;,
+  51: &#x27;Light drizzle&#x27;, 53: &#x27;Drizzle&#x27;, 55: &#x27;Heavy drizzle&#x27;,
+  56: &#x27;Light freezing drizzle&#x27;, 57: &#x27;Freezing drizzle&#x27;,
+  61: &#x27;Light rain&#x27;, 63: &#x27;Rain&#x27;, 65: &#x27;Heavy rain&#x27;,
+  66: &#x27;Light freezing rain&#x27;, 67: &#x27;Freezing rain&#x27;,
+  71: &#x27;Light snow&#x27;, 73: &#x27;Snow&#x27;, 75: &#x27;Heavy snow&#x27;, 77: &#x27;Snow grains&#x27;,
+  80: &#x27;Light showers&#x27;, 81: &#x27;Showers&#x27;, 82: &#x27;Violent showers&#x27;,
+  85: &#x27;Light snow showers&#x27;, 86: &#x27;Snow showers&#x27;,
+  95: &#x27;Thunderstorm&#x27;, 96: &#x27;Thunderstorm with hail&#x27;, 99: &#x27;Thunderstorm with heavy hail&#x27;,
+};
+
+export const describe = (code) =&gt; DESCRIPTIONS[code] || &#x27;Unknown weather&#x27;;
+
+async function getJson(url, signal) {
+  let response;
+  try {
+    response = await fetch(url, { signal });
+  } catch (error) {
+    if (error.name === &#x27;AbortError&#x27;) throw error;
+    throw new Error(&#x27;Network problem. Check your connection and try again.&#x27;);
+  }
+  if (response.status === 429) throw new Error(&#x27;Too many requests. Wait a minute and try again.&#x27;);
+  if (!response.ok) throw new Error(`The weather service returned an error (${response.status}).`);
+  return response.json();
+}
+
+export async function findCity(name) {
+  const data = await getJson(`${GEOCODING}?name=${encodeURIComponent(name)}&amp;count=1&amp;language=en`);
+  if (!data.results?.length) throw new Error(`No city found for &quot;${name}&quot;.`);
+  const { latitude, longitude, name: city, country } = data.results[0];
+  return { latitude, longitude, label: country ? `${city}, ${country}` : city };
+}
+
+export async function getWeather(latitude, longitude, signal) {
+  const url = `${FORECAST}?latitude=${latitude}&amp;longitude=${longitude}&amp;current=temperature_2m,wind_speed_10m,weather_code`;
+  const data = await getJson(url, signal);
+  return data.current;
+}</code></pre></div></details>
+<details class="code"><summary>Show code <code>App.js</code><span class="meta">68 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { useEffect, useState } from &#x27;react&#x27;;
+import SearchForm from &#x27;./components/SearchForm&#x27;;
+import WeatherCard from &#x27;./components/WeatherCard&#x27;;
+import { findCity, getWeather } from &#x27;./api&#x27;;
+import &#x27;./App.css&#x27;;
+
+const SEOUL = { latitude: 37.57, longitude: 126.98, label: &#x27;Seoul&#x27; };
+
+function App() {
+  const [place, setPlace] = useState(SEOUL);
+  const [weather, setWeather] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(&#x27;&#x27;);
+
+  // Fetch again whenever the coordinates change.
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    setLoading(true);
+    setError(&#x27;&#x27;);
+    setWeather(null);
+    getWeather(place.latitude, place.longitude, controller.signal)
+      .then((current) =&gt; {
+        setWeather(current);
+        setLoading(false);
+      })
+      .catch((err) =&gt; {
+        if (err.name === &#x27;AbortError&#x27;) return; // a newer request replaced this one
+        setError(err.message);
+        setLoading(false);
+      });
+    return () =&gt; controller.abort();
+  }, [place]);
+
+  const showError = (message) =&gt; {
+    setWeather(null);
+    setLoading(false);
+    setError(message);
+  };
+
+  const searchCity = (name) =&gt; {
+    findCity(name).then(setPlace).catch((err) =&gt; showError(err.message));
+  };
+
+  const locate = () =&gt; {
+    if (!navigator.geolocation) {
+      showError(&#x27;Your browser does not support location.&#x27;);
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) =&gt; setPlace({ latitude: coords.latitude, longitude: coords.longitude, label: &#x27;My location&#x27; }),
+      () =&gt; showError(&#x27;Could not get your location. Allow location access or search for a city.&#x27;)
+    );
+  };
+
+  return (
+    &lt;main className=&quot;app&quot;&gt;
+      &lt;h1&gt;Weather Dashboard&lt;/h1&gt;
+      &lt;SearchForm onCity={searchCity} onCoords={setPlace} onLocate={locate} onError={showError} /&gt;
+      &lt;div aria-live=&quot;polite&quot;&gt;
+        {loading &amp;&amp; &lt;p&gt;Loading...&lt;/p&gt;}
+        {error &amp;&amp; &lt;p className=&quot;error&quot; role=&quot;alert&quot;&gt;{error}&lt;/p&gt;}
+        {weather &amp;&amp; &lt;WeatherCard label={place.label} weather={weather} /&gt;}
+      &lt;/div&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default App;</code></pre></div></details>
+</article>
+<article class="card" id="w12-5">
+<div class="card-head"><span class="badge">E1-3</span><div><h3>Effect exercises</h3></div></div>
+<p class="goal"><b>Goal:</b> Three components that each use useEffect differently.</p>
+<ul class="sub"><li><b>Tab title:</b> sync document.title with an input, and reset it on cleanup</li><li><b>User profile:</b> fetch a user once on mount</li><li><b>Stopwatch:</b> setInterval with a cleanup that clears it</li></ul>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/weather-dashboard/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/weather-dashboard/" target="_blank" rel="noopener"><img src="img/w12-fri-exercises.jpg" alt="Screenshot of Effect exercises" loading="lazy"></a></div>
+<p class="result">In the live app, open the <b>Exercises</b> tab.</p>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/weather-dashboard/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/weather-dashboard" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/weather-dashboard/blob/main/src/week12/Exercises.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>Exercises.js</code><span class="meta">80 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Week 12, Friday class: practice exercises
+import { useEffect, useState } from &#x27;react&#x27;;
+
+function TitleEditor() {
+  const [text, setText] = useState(&#x27;&#x27;);
+
+  useEffect(() =&gt; {
+    document.title = text || &#x27;WebPro&#x27;;
+    return () =&gt; { document.title = &#x27;WebPro&#x27;; }; // cleanup on unmount
+  }, [text]);
+
+  return (
+    &lt;input aria-label=&quot;Tab title&quot; value={text} onChange={(e) =&gt; setText(e.target.value)} placeholder=&quot;Type to change tab title…&quot; /&gt;
+  );
+}
+
+function UserProfile() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    async function fetchUser() {
+      try {
+        const res = await fetch(&#x27;https://jsonplaceholder.typicode.com/users/1&#x27;);
+        if (!res.ok) throw new Error(&#x27;Failed to fetch&#x27;);
+        const data = await res.json();
+        setUser(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchUser();
+  }, []); // empty array: run once on mount
+
+  if (loading) return &lt;p&gt;Loading…&lt;/p&gt;;
+  if (error) return &lt;p className=&quot;error&quot;&gt;Error: {error}&lt;/p&gt;;
+
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;{user.name}&lt;/h3&gt;
+      &lt;p&gt;{user.email}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Stopwatch() {
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() =&gt; {
+    if (!running) return undefined; // do nothing when stopped
+    const id = setInterval(() =&gt; setSeconds((s) =&gt; s + 1), 1000);
+    return () =&gt; clearInterval(id); // cleanup when running changes or on unmount
+  }, [running]);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{seconds}s&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setRunning(true)}&gt;Start&lt;/button&gt;{&#x27; &#x27;}
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setRunning(false)}&gt;Stop&lt;/button&gt;{&#x27; &#x27;}
+      &lt;button type=&quot;button&quot; onClick={() =&gt; { setRunning(false); setSeconds(0); }}&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Exercises() {
+  return (
+    &lt;main className=&quot;app&quot;&gt;
+      &lt;h1&gt;Week 12 Exercises&lt;/h1&gt;
+      &lt;section&gt;&lt;h2&gt;1. Tab title&lt;/h2&gt;&lt;TitleEditor /&gt;&lt;/section&gt;
+      &lt;section&gt;&lt;h2&gt;2. User profile&lt;/h2&gt;&lt;UserProfile /&gt;&lt;/section&gt;
+      &lt;section&gt;&lt;h2&gt;3. Stopwatch&lt;/h2&gt;&lt;Stopwatch /&gt;&lt;/section&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default Exercises;</code></pre></div></details>
+</article>
+<article class="card" id="w12-6">
+<div class="card-head"><span class="badge">CH</span><div><h3>GitHub user lookup</h3></div></div>
+<p class="goal"><b>Goal:</b> Practice challenge: fetch a GitHub profile as you type, wait 500 ms, and cancel old requests.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/weather-dashboard/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/weather-dashboard/" target="_blank" rel="noopener"><img src="img/w12-fri-challenge.jpg" alt="Screenshot of GitHub user lookup" loading="lazy"></a></div>
+<p class="result">In the live app, open the <b>Challenge</b> tab.</p>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/weather-dashboard/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/weather-dashboard" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/weather-dashboard/blob/main/src/week12/GitHubProfile.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>GitHubProfile.js</code><span class="meta">58 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Week 12, Friday class: practice challenge
+import { useEffect, useState } from &#x27;react&#x27;;
+
+function GitHubProfile() {
+  const [username, setUsername] = useState(&#x27;&#x27;);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(&#x27;&#x27;);
+
+  useEffect(() =&gt; {
+    const name = username.trim();
+    setUser(null);
+    setError(&#x27;&#x27;);
+    setLoading(Boolean(name));
+    if (!name) return undefined;
+
+    const controller = new AbortController();
+    // Bonus: wait 500 ms after the last keystroke before fetching.
+    const timer = setTimeout(async () =&gt; {
+      try {
+        const res = await fetch(`https://api.github.com/users/${encodeURIComponent(name)}`, { signal: controller.signal });
+        if (res.status === 404) throw new Error(&#x27;User not found (404).&#x27;);
+        if (!res.ok) throw new Error(`Request failed (HTTP ${res.status}).`);
+        setUser(await res.json());
+      } catch (e) {
+        if (e.name === &#x27;AbortError&#x27;) return;
+        setError(e.message);
+      }
+      setLoading(false);
+    }, 500);
+
+    return () =&gt; {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [username]);
+
+  return (
+    &lt;main className=&quot;app&quot;&gt;
+      &lt;h1&gt;GitHub User Lookup&lt;/h1&gt;
+      &lt;label&gt;GitHub username
+        &lt;input value={username} onChange={(e) =&gt; setUsername(e.target.value)} /&gt;
+      &lt;/label&gt;
+      {loading &amp;&amp; &lt;p role=&quot;status&quot;&gt;Loading…&lt;/p&gt;}
+      {error &amp;&amp; &lt;p className=&quot;error&quot; role=&quot;alert&quot;&gt;{error}&lt;/p&gt;}
+      {user &amp;&amp; (
+        &lt;article className=&quot;card&quot;&gt;
+          &lt;img src={user.avatar_url} alt={`Avatar of ${user.login}`} width=&quot;96&quot; height=&quot;96&quot; /&gt;
+          &lt;h2&gt;{user.name || user.login}&lt;/h2&gt;
+          &lt;p&gt;Public repos: {user.public_repos}&lt;/p&gt;
+          &lt;p&gt;{user.bio || &#x27;No bio.&#x27;}&lt;/p&gt;
+        &lt;/article&gt;
+      )}
+    &lt;/main&gt;
+  );
+}
+
+export default GitHubProfile;</code></pre></div></details>
+</article>
+</section>
+    <footer class="foot"><a href="week11.html">← Week 11: React components and props</a><a href="week13.html">Week 13: Forms and React Router →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>

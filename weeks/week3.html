@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 3: CSS fundamentals | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 3 of my Web Programming course: Selectors, colours, the box model, flexbox navigation and a styled portfolio page.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" aria-current="page" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" title="Week 7: Joke server site">W7</a><a href="week8.html" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" title="Week 10: Portfolio site">W10</a><a href="week11.html" title="Week 11: React components and props">W11</a><a href="week12.html" title="Week 12: React state and effects">W12</a><a href="week13.html" title="Week 13: Forms and React Router">W13</a><a href="week14.html" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 3</p>
+      <h1>CSS fundamentals</h1>
+      <p class="lead">Selectors, colours, the box model, flexbox navigation and a styled portfolio page.</p>
+      <ul class="chips"><li>selectors</li><li>colours</li><li>box model</li><li>flexbox</li><li>hover</li></ul>
+      <div class="stats"><div><strong>8</strong>exercises</div><div><strong>8</strong>live demos</div></div>
+      <ul class="toc"><li><a href="#w3-1"><span class="num">E1</span>First CSS rules</a></li><li><a href="#w3-2"><span class="num">E2</span>Inline vs internal styles</a></li><li><a href="#w3-3"><span class="num">E3</span>Colour palette</a></li><li><a href="#w3-4"><span class="num">E4</span>The box model</a></li><li><a href="#w3-5"><span class="num">E5</span>Fix the CSS</a></li><li><a href="#w3-6"><span class="num">E6</span>Navigation bar</a></li><li><a href="#w3-7"><span class="num">E7</span>Profile card</a></li><li><a href="#w3-8"><span class="num">E8</span>CSS portfolio</a></li></ul>
+    </section>
+    <section class="section"><h2>Class practice</h2>
+<p class="muted">From the first CSS rule to a complete styled page.</p>
+<article class="card" id="w3-1">
+<div class="card-head"><span class="badge">E1</span><div><h3>First CSS rules</h3><div class="file">ex1.html</div></div></div>
+<p class="goal"><b>Goal:</b> Style headings and paragraphs with colour, alignment and font size.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week3/ex1.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w3-1" src="../Week3/ex1.html" title="Live demo: First CSS rules" loading="lazy" style="height:200px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week3/ex1.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w3-1">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week3/ex1.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex1.html</code><span class="meta">21 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;style&gt;
+    h1 {
+      color: #15803d;
+      text-align: center;
+      font-size: 2.5rem;
+    }
+    p {
+      color: #64748b;
+      font-size: 1.1rem;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;CSS is Beautiful&lt;/h1&gt;
+  &lt;p&gt;With just a few lines of CSS, plain HTML transforms into a polished page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w3-2">
+<div class="card-head"><span class="badge">E2</span><div><h3>Inline vs internal styles</h3><div class="file">ex2.html</div></div></div>
+<p class="goal"><b>Goal:</b> See how inline styles override internal ones and how body styles are inherited.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week3/ex2.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w3-2" src="../Week3/ex2.html" title="Live demo: Inline vs internal styles" loading="lazy" style="height:200px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week3/ex2.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w3-2">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week3/ex2.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex2.html</code><span class="meta">15 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; }
+    h2 { color: #0369a1; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h2&gt;Internal Style — now blue&lt;/h2&gt;
+  &lt;p style=&quot;color: #7c3aed;&quot;&gt;Inline styled — now purple&lt;/p&gt;
+  &lt;p&gt;Normal paragraph — inherits sans-serif from body&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w3-3">
+<div class="card-head"><span class="badge">E3</span><div><h3>Colour palette</h3><div class="file">ex3.html</div></div></div>
+<p class="goal"><b>Goal:</b> Show five colour swatches in a row with flexbox and hex colours.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week3/ex3.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w3-3" src="../Week3/ex3.html" title="Live demo: Colour palette" loading="lazy" style="height:200px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week3/ex3.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w3-3">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week3/ex3.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex3.html</code><span class="meta">43 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; padding: 20px; }
+    .palette {
+      display: flex;
+      gap: 12px;
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: 12px;
+    }
+    .swatch {
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 13px;
+      font-family: monospace;
+      flex-shrink: 0;
+    }
+    .c1 { background-color: #EF4444; }
+    .c2 { background-color: #F59E0B; }
+    .c3 { background-color: #10B981; }
+    .c4 { background-color: #3B82F6; }
+    .c5 { background-color: #8B5CF6; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;palette&quot;&gt;
+    &lt;div class=&quot;swatch c1&quot;&gt;#EF4444&lt;/div&gt;
+    &lt;div class=&quot;swatch c2&quot;&gt;#F59E0B&lt;/div&gt;
+    &lt;div class=&quot;swatch c3&quot;&gt;#10B981&lt;/div&gt;
+    &lt;div class=&quot;swatch c4&quot;&gt;#3B82F6&lt;/div&gt;
+    &lt;div class=&quot;swatch c5&quot;&gt;#8B5CF6&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w3-4">
+<div class="card-head"><span class="badge">E4</span><div><h3>The box model</h3><div class="file">ex4.html</div></div></div>
+<p class="goal"><b>Goal:</b> Nest boxes to show margin, border, padding and content as separate layers.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week3/ex4.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w3-4" src="../Week3/ex4.html" title="Live demo: The box model" loading="lazy" style="height:380px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week3/ex4.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w3-4">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week3/ex4.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex4.html</code><span class="meta">53 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; padding: 40px; }
+    .margin-box {
+      background-color: #fde68a;
+      padding: 30px;
+      text-align: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .border-box {
+      background-color: #6b7280;
+      padding: 24px;
+      color: white;
+    }
+    .padding-box {
+      background-color: #bfdbfe;
+      padding: 24px;
+      color: #1e3a5f;
+    }
+    .content-box {
+      background-color: #ddd6fe;
+      padding: 24px;
+      color: #3730a3;
+    }
+    .layer-label {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 4px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;margin-box&quot;&gt;
+    &lt;span class=&quot;layer-label&quot;&gt;🟡 Margin — outside the border&lt;/span&gt;
+    &lt;div class=&quot;border-box&quot;&gt;
+      &lt;span class=&quot;layer-label&quot;&gt;⬛ Border — the visible edge&lt;/span&gt;
+      &lt;div class=&quot;padding-box&quot;&gt;
+        &lt;span class=&quot;layer-label&quot;&gt;🔵 Padding — inside the border&lt;/span&gt;
+        &lt;div class=&quot;content-box&quot;&gt;
+          &lt;span class=&quot;layer-label&quot;&gt;🟣 Content — your actual text/image&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w3-5">
+<div class="card-head"><span class="badge">E5</span><div><h3>Fix the CSS</h3><div class="file">ex5.html</div></div></div>
+<p class="goal"><b>Goal:</b> Find and fix five syntax errors in a stylesheet.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week3/ex5.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w3-5" src="../Week3/ex5.html" title="Live demo: Fix the CSS" loading="lazy" style="height:200px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week3/ex5.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w3-5">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week3/ex5.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex5.html</code><span class="meta">32 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;style&gt;
+    body {
+      font-family: sans-serif;        /* fix 1: added semicolon */
+      background-color: #f0fdf4;
+    }
+
+    h1 {
+      color: #15803d;                 /* fix 2: = changed to : */
+      font-size: 2rem;
+      text-align: center;             /* fix 3: added colon */
+    }
+
+    p {
+      line-height: 1.7;
+      color: #334155;                 /* fix 4: foreground → color */
+    }
+
+    /* This is a correct CSS comment */  /* fix 5: // → /* */ */
+    .highlight {
+      background-color: #dcfce7;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Fixed!&lt;/h1&gt;
+  &lt;p&gt;This paragraph has &lt;span class=&quot;highlight&quot;&gt;working CSS&lt;/span&gt; around it.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w3-6">
+<div class="card-head"><span class="badge">E6</span><div><h3>Navigation bar</h3><div class="file">ex6.html</div></div></div>
+<p class="goal"><b>Goal:</b> A flexbox navbar with a logo on the left, links on the right and a hover colour.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week3/ex6.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w3-6" src="../Week3/ex6.html" title="Live demo: Navigation bar" loading="lazy" style="height:120px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week3/ex6.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w3-6">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week3/ex6.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex6.html</code><span class="meta">52 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1e293b;
+      padding: 16px 32px;
+    }
+
+    .logo {
+      color: #10B981;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #10B981;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav&gt;
+    &lt;a href=&quot;#&quot; class=&quot;logo&quot;&gt;WebPro&lt;/a&gt;
+    &lt;div class=&quot;nav-links&quot;&gt;
+      &lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;Topics&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;Quiz&lt;/a&gt;
+      &lt;a href=&quot;#&quot;&gt;About&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w3-7">
+<div class="card-head"><span class="badge">E7</span><div><h3>Profile card</h3><div class="file">ex7.html</div></div></div>
+<p class="goal"><b>Goal:</b> A centred card with a round avatar, name, role and buttons.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week3/ex7.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w3-7" src="../Week3/ex7.html" title="Live demo: Profile card" loading="lazy" style="height:430px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week3/ex7.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w3-7">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week3/ex7.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex7.html</code><span class="meta">87 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;style&gt;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: &#x27;Segoe UI&#x27;, sans-serif;
+      background-color: #f0fdf4;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 36px;
+      max-width: 360px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #15803d;
+      color: white;
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #15803d;
+      margin-bottom: 6px;
+    }
+
+    .role {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .skills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .badge {
+      background-color: #dcfce7;
+      color: #15803d;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;div class=&quot;avatar&quot;&gt;K&lt;/div&gt;
+    &lt;h2 class=&quot;name&quot;&gt;Yorkinjon&lt;/h2&gt;
+    &lt;p class=&quot;role&quot;&gt;Web Programming Student&lt;/p&gt;
+    &lt;hr&gt;
+    &lt;div class=&quot;skills&quot;&gt;
+      &lt;span class=&quot;badge&quot;&gt;HTML5&lt;/span&gt;
+      &lt;span class=&quot;badge&quot;&gt;CSS3&lt;/span&gt;
+      &lt;span class=&quot;badge&quot;&gt;Flexbox&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w3-8">
+<div class="card-head"><span class="badge">E8</span><div><h3>CSS portfolio</h3><div class="file">ex8.html</div></div></div>
+<p class="goal"><b>Goal:</b> A full page with a reset, navbar, gradient hero, project grid and footer.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">Week3/ex8.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w3-8" src="../Week3/ex8.html" title="Live demo: CSS portfolio" loading="lazy" style="height:640px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../Week3/ex8.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w3-8">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/Week3/ex8.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex8.html</code><span class="meta">104 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;My CSS Portfolio&lt;/title&gt;
+  &lt;style&gt;
+    /* 1. Reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* 2. Base */
+    body { font-family: &#x27;Segoe UI&#x27;, sans-serif; font-size: 1rem; line-height: 1.6; color: #1e293b; }
+    a    { text-decoration: none; }
+    h1   { font-size: 2.5rem; }
+    h2   { font-size: 1.75rem; margin-bottom: 24px; }
+    h3   { font-size: 1.1rem; margin-bottom: 8px; color: #15803d; }
+    p    { color: #475569; }
+
+    /* 3. Navigation */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1e293b;
+      padding: 16px 40px;
+    }
+    .nav-logo { color: #10B981; font-weight: 700; font-size: 1.3rem; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: #94a3b8; font-size: 0.9rem; }
+    .nav-links a:hover { color: #10B981; }
+
+    /* 4. Hero */
+    .hero {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      padding: 100px 40px;
+      text-align: center;
+    }
+    .hero h1 { color: #15803d; margin-bottom: 16px; }
+    .hero p  { font-size: 1.15rem; margin-bottom: 32px; color: #475569; }
+    .btn {
+      display: inline-block;
+      background-color: #15803d;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .btn:hover { background-color: #166534; }
+
+    /* 5. Skills grid */
+    .skills-section { padding: 80px 40px; max-width: 900px; margin: 0 auto; }
+    .skills-grid {
+      display: flex;
+      gap: 20px;
+    }
+    .skill-card {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .skill-card p { font-size: 0.9rem; }
+
+    /* 6. Footer */
+    .footer {
+      background-color: #1e293b;
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px;
+      font-size: 0.875rem;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav class=&quot;nav&quot;&gt;
+    &lt;span class=&quot;nav-logo&quot;&gt;MyPortfolio&lt;/span&gt;
+    &lt;div class=&quot;nav-links&quot;&gt;
+      &lt;a href=&quot;#skills&quot;&gt;Skills&lt;/a&gt;
+      &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+
+  &lt;section class=&quot;hero&quot;&gt;
+    &lt;h1&gt;Hello, I am Learning CSS!&lt;/h1&gt;
+    &lt;p&gt;Week 3 · CSS Introduction · Gachon University&lt;/p&gt;
+    &lt;a href=&quot;#skills&quot; class=&quot;btn&quot;&gt;See My Skills&lt;/a&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;skills-section&quot; id=&quot;skills&quot;&gt;
+    &lt;h2&gt;What I Know&lt;/h2&gt;
+    &lt;div class=&quot;skills-grid&quot;&gt;
+      &lt;div class=&quot;skill-card&quot;&gt;&lt;h3&gt;HTML5&lt;/h3&gt;&lt;p&gt;Structure and semantics&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;skill-card&quot;&gt;&lt;h3&gt;CSS3&lt;/h3&gt;&lt;p&gt;Styling and layout&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;skill-card&quot;&gt;&lt;h3&gt;Flexbox&lt;/h3&gt;&lt;p&gt;Modern layout model&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;footer class=&quot;footer&quot;&gt;
+    &lt;p&gt;K0126002 Web Programming &amp;copy; 2026 Gachon University&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+</section>
+    <footer class="foot"><a href="week2.html">← Week 2: Semantic HTML</a><a href="week4.html">Week 4: JavaScript and the DOM →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>

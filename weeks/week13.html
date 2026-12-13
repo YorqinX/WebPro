@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 13: Forms and React Router | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 13 of my Web Programming course: Controlled forms with validation, a multi-step wizard, and a single-page app with React Router.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" title="Week 7: Joke server site">W7</a><a href="week8.html" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" title="Week 10: Portfolio site">W10</a><a href="week11.html" title="Week 11: React components and props">W11</a><a href="week12.html" title="Week 12: React state and effects">W12</a><a href="week13.html" aria-current="page" title="Week 13: Forms and React Router">W13</a><a href="week14.html" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 13</p>
+      <h1>Forms and React Router</h1>
+      <p class="lead">Controlled forms with validation, a multi-step wizard, and a single-page app with React Router.</p>
+      <ul class="chips"><li>controlled inputs</li><li>validation</li><li>React Router</li><li>useParams</li><li>Outlet</li></ul>
+      <div class="stats"><div><strong>5</strong>exercises</div><div><strong>2</strong>challenges</div><div><strong>3</strong>homework</div></div>
+      <ul class="toc"><li><a href="#w13-1"><span class="num">HW</span>Student profile editor</a></li><li><a href="#w13-2"><span class="num">HW</span>Registration wizard</a></li><li><a href="#w13-3"><span class="num">E1-3</span>Form exercises</a></li><li><a href="#w13-4"><span class="num">CH</span>Course feedback form</a></li><li><a href="#w13-5"><span class="num">HW</span>Portfolio with React Router</a></li><li><a href="#w13-6"><span class="num">CH</span>Course catalog</a></li><li><a href="#w13-7"><span class="num">E1</span>What does `` do differently from `` in a React SPA?</a></li><li><a href="#w13-8"><span class="num">E2</span>You have a route `/products/:productId/reviews/:reviewId`. Write the `useParams` call to read both parameters.</a></li><li><a href="#w13-9"><span class="num">E3</span>After a form submission succeeds, redirect to `/success` and prevent going back to the form with the back button.</a></li><li><a href="#w13-10"><span class="num">E4</span>What is the purpose of ``, and where does it go?</a></li></ul>
+    </section>
+    <section class="section"><h2>Monday: forms</h2>
+<article class="card" id="w13-1">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Student profile editor</h3></div></div>
+<p class="goal"><b>Goal:</b> A validated profile form with photo preview, a bio counter and skill tags.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/student-profile-editor/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/student-profile-editor/" target="_blank" rel="noopener"><img src="img/w13-profile.jpg" alt="Screenshot of Student profile editor" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/student-profile-editor/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/student-profile-editor" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/student-profile-editor/blob/main/src/components/ProfileForm.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ProfileForm.js</code><span class="meta">99 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { useState } from &#x27;react&#x27;;
+import SkillTags from &#x27;./SkillTags&#x27;;
+import { validate, BIO_LIMIT } from &#x27;../validate&#x27;;
+
+const MAJORS = [&#x27;Computer Engineering&#x27;, &#x27;Business Administration&#x27;, &#x27;Software&#x27;, &#x27;Economics&#x27;, &#x27;Industrial Engineering&#x27;];
+const EMPTY = { name: &#x27;&#x27;, studentId: &#x27;&#x27;, major: &#x27;&#x27;, year: &#x27;&#x27;, bio: &#x27;&#x27;, photo: &#x27;&#x27;, skills: [] };
+
+function Error({ id, message }) {
+  return message ? &lt;p className=&quot;error&quot; id={id}&gt;{message}&lt;/p&gt; : null;
+}
+
+function ProfileForm({ onSave }) {
+  const [values, setValues] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+
+  const set = (field, value) =&gt; setValues((prev) =&gt; ({ ...prev, [field]: value }));
+
+  const props = (field) =&gt; ({
+    id: field,
+    value: values[field],
+    onChange: (e) =&gt; set(field, e.target.value),
+    &#x27;aria-invalid&#x27;: Boolean(errors[field]),
+    &#x27;aria-describedby&#x27;: errors[field] ? `${field}-error` : undefined,
+  });
+
+  const choosePhoto = (event) =&gt; {
+    const file = event.target.files[0];
+    if (!file || !file.type.startsWith(&#x27;image/&#x27;)) {
+      set(&#x27;photo&#x27;, &#x27;&#x27;);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () =&gt; set(&#x27;photo&#x27;, reader.result);
+    reader.readAsDataURL(file);
+  };
+
+  const submit = (event) =&gt; {
+    event.preventDefault();
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length === 0) onSave(values);
+  };
+
+  return (
+    &lt;form onSubmit={submit} noValidate&gt;
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;name&quot;&gt;Name&lt;/label&gt;
+        &lt;input {...props(&#x27;name&#x27;)} /&gt;
+        &lt;Error id=&quot;name-error&quot; message={errors.name} /&gt;
+      &lt;/div&gt;
+
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;studentId&quot;&gt;Student ID (10 digits)&lt;/label&gt;
+        &lt;input {...props(&#x27;studentId&#x27;)} inputMode=&quot;numeric&quot; /&gt;
+        &lt;Error id=&quot;studentId-error&quot; message={errors.studentId} /&gt;
+      &lt;/div&gt;
+
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;major&quot;&gt;Major&lt;/label&gt;
+        &lt;select {...props(&#x27;major&#x27;)}&gt;
+          &lt;option value=&quot;&quot;&gt;Select a major&lt;/option&gt;
+          {MAJORS.map((major) =&gt; &lt;option key={major}&gt;{major}&lt;/option&gt;)}
+        &lt;/select&gt;
+        &lt;Error id=&quot;major-error&quot; message={errors.major} /&gt;
+      &lt;/div&gt;
+
+      &lt;fieldset className=&quot;field&quot;&gt;
+        &lt;legend&gt;Year&lt;/legend&gt;
+        {[&#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;4&#x27;].map((year) =&gt; (
+          &lt;label key={year} className=&quot;radio&quot;&gt;
+            &lt;input type=&quot;radio&quot; name=&quot;year&quot; value={year} checked={values.year === year} onChange={(e) =&gt; set(&#x27;year&#x27;, e.target.value)} /&gt;
+            {year}
+          &lt;/label&gt;
+        ))}
+        &lt;Error id=&quot;year-error&quot; message={errors.year} /&gt;
+      &lt;/fieldset&gt;
+
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;bio&quot;&gt;Bio&lt;/label&gt;
+        &lt;textarea {...props(&#x27;bio&#x27;)} rows=&quot;4&quot; /&gt;
+        &lt;p className={values.bio.length &gt; BIO_LIMIT ? &#x27;error&#x27; : &#x27;count&#x27;}&gt;{values.bio.length} / {BIO_LIMIT}&lt;/p&gt;
+        &lt;Error id=&quot;bio-error&quot; message={errors.bio} /&gt;
+      &lt;/div&gt;
+
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;photo&quot;&gt;Photo&lt;/label&gt;
+        &lt;input id=&quot;photo&quot; type=&quot;file&quot; accept=&quot;image/*&quot; onChange={choosePhoto} /&gt;
+        {values.photo &amp;&amp; &lt;img className=&quot;thumb&quot; src={values.photo} alt=&quot;Selected profile&quot; /&gt;}
+        &lt;Error id=&quot;photo-error&quot; message={errors.photo} /&gt;
+      &lt;/div&gt;
+
+      &lt;SkillTags skills={values.skills} onChange={(skills) =&gt; set(&#x27;skills&#x27;, skills)} /&gt;
+
+      &lt;button type=&quot;submit&quot; className=&quot;save&quot;&gt;Save profile&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+export default ProfileForm;</code></pre></div></details>
+<details class="code"><summary>Show code <code>validate.js</code><span class="meta">13 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">export const BIO_LIMIT = 200;
+
+export function validate(values) {
+  const errors = {};
+  if (!values.name.trim()) errors.name = &#x27;Enter your name.&#x27;;
+  if (!/^\d{10}$/.test(values.studentId)) errors.studentId = &#x27;Student ID must be exactly 10 digits.&#x27;;
+  if (!values.major) errors.major = &#x27;Choose a major.&#x27;;
+  if (!values.year) errors.year = &#x27;Choose a year.&#x27;;
+  if (!values.bio.trim()) errors.bio = &#x27;Write a short bio.&#x27;;
+  else if (values.bio.length &gt; BIO_LIMIT) errors.bio = `Bio must be ${BIO_LIMIT} characters or fewer.`;
+  if (!values.photo) errors.photo = &#x27;Choose a photo.&#x27;;
+  return errors;
+}</code></pre></div></details>
+</article>
+<article class="card" id="w13-2">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Registration wizard</h3></div></div>
+<p class="goal"><b>Goal:</b> A 3-step registration form with a check per step and a review summary.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/student-profile-editor/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/student-profile-editor/" target="_blank" rel="noopener"><img src="img/w13-wizard.jpg" alt="Screenshot of Registration wizard" loading="lazy"></a></div>
+<p class="result">In the live app, open the <b>Registration wizard</b> tab.</p>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/student-profile-editor/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/student-profile-editor" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/student-profile-editor/blob/main/src/components/RegistrationWizard.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>RegistrationWizard.js</code><span class="meta">111 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { useState } from &#x27;react&#x27;;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMPTY = { name: &#x27;&#x27;, email: &#x27;&#x27;, username: &#x27;&#x27;, password: &#x27;&#x27;, confirm: &#x27;&#x27;, role: &#x27;&#x27;, newsletter: false };
+
+// One validity check per step.
+const stepValid = [
+  (v) =&gt; v.name.trim().length &gt;= 2 &amp;&amp; EMAIL.test(v.email),
+  (v) =&gt; v.username.length &gt;= 3 &amp;&amp; !/\s/.test(v.username) &amp;&amp; v.password.length &gt;= 8 &amp;&amp; v.confirm === v.password,
+  (v) =&gt; v.role !== &#x27;&#x27;,
+];
+
+function Field({ label, hint, invalid, ...input }) {
+  return (
+    &lt;div className=&quot;field&quot;&gt;
+      &lt;label&gt;
+        {label}
+        &lt;input {...input} aria-invalid={invalid} /&gt;
+      &lt;/label&gt;
+      {invalid &amp;&amp; &lt;p className=&quot;error&quot;&gt;{hint}&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+
+function RegistrationWizard() {
+  const [step, setStep] = useState(0);
+  const [values, setValues] = useState(EMPTY); // kept here so Previous loses nothing
+  const [done, setDone] = useState(false);
+
+  const set = (field, value) =&gt; {
+    setDone(false);
+    setValues((prev) =&gt; ({ ...prev, [field]: value }));
+  };
+
+  // Props for a text input. The hint appears once something is typed and it is wrong.
+  const text = (field, isOk) =&gt; ({
+    value: values[field],
+    onChange: (e) =&gt; set(field, e.target.value),
+    invalid: values[field] !== &#x27;&#x27; &amp;&amp; !isOk(values[field]),
+  });
+
+  const submit = (event) =&gt; {
+    event.preventDefault();
+    if (!stepValid[step](values)) return;
+    if (step &lt; 2) {
+      setStep(step + 1);
+    } else {
+      console.log(values);
+      setDone(true);
+    }
+  };
+
+  return (
+    &lt;form onSubmit={submit} noValidate&gt;
+      &lt;h2&gt;Step {step + 1} of 3&lt;/h2&gt;
+      &lt;div className=&quot;progress&quot; aria-hidden=&quot;true&quot;&gt;
+        {[0, 1, 2].map((i) =&gt; &lt;span key={i} className={i &lt;= step ? &#x27;on&#x27; : &#x27;&#x27;} /&gt;)}
+      &lt;/div&gt;
+
+      {step === 0 &amp;&amp; (
+        &lt;&gt;
+          &lt;Field label=&quot;Name&quot; hint=&quot;At least 2 characters.&quot; {...text(&#x27;name&#x27;, (v) =&gt; v.trim().length &gt;= 2)} /&gt;
+          &lt;Field label=&quot;Email&quot; type=&quot;email&quot; hint=&quot;Enter a valid email.&quot; {...text(&#x27;email&#x27;, (v) =&gt; EMAIL.test(v))} /&gt;
+        &lt;/&gt;
+      )}
+
+      {step === 1 &amp;&amp; (
+        &lt;&gt;
+          &lt;Field label=&quot;Username&quot; hint=&quot;At least 3 characters, no spaces.&quot; {...text(&#x27;username&#x27;, (v) =&gt; v.length &gt;= 3 &amp;&amp; !/\s/.test(v))} /&gt;
+          &lt;Field label=&quot;Password&quot; type=&quot;password&quot; hint=&quot;At least 8 characters.&quot; {...text(&#x27;password&#x27;, (v) =&gt; v.length &gt;= 8)} /&gt;
+          &lt;Field label=&quot;Confirm password&quot; type=&quot;password&quot; hint=&quot;Passwords do not match.&quot; {...text(&#x27;confirm&#x27;, (v) =&gt; v === values.password)} /&gt;
+        &lt;/&gt;
+      )}
+
+      {step === 2 &amp;&amp; (
+        &lt;&gt;
+          &lt;fieldset className=&quot;field&quot;&gt;
+            &lt;legend&gt;Role&lt;/legend&gt;
+            {[&#x27;Student&#x27;, &#x27;TA&#x27;, &#x27;Instructor&#x27;].map((role) =&gt; (
+              &lt;label key={role} className=&quot;radio&quot;&gt;
+                &lt;input type=&quot;radio&quot; name=&quot;role&quot; checked={values.role === role} onChange={() =&gt; set(&#x27;role&#x27;, role)} /&gt;
+                {role}
+              &lt;/label&gt;
+            ))}
+          &lt;/fieldset&gt;
+          &lt;label className=&quot;field radio&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; checked={values.newsletter} onChange={(e) =&gt; set(&#x27;newsletter&#x27;, e.target.checked)} /&gt;
+            Subscribe to newsletter
+          &lt;/label&gt;
+          &lt;h3&gt;Review summary&lt;/h3&gt;
+          &lt;dl&gt;
+            &lt;dt&gt;Name&lt;/dt&gt;&lt;dd&gt;{values.name}&lt;/dd&gt;
+            &lt;dt&gt;Email&lt;/dt&gt;&lt;dd&gt;{values.email}&lt;/dd&gt;
+            &lt;dt&gt;Username&lt;/dt&gt;&lt;dd&gt;{values.username}&lt;/dd&gt;
+            &lt;dt&gt;Password&lt;/dt&gt;&lt;dd&gt;{&#x27;•&#x27;.repeat(values.password.length)}&lt;/dd&gt;
+            &lt;dt&gt;Role&lt;/dt&gt;&lt;dd&gt;{values.role || &#x27;Not chosen&#x27;}&lt;/dd&gt;
+            &lt;dt&gt;Newsletter&lt;/dt&gt;&lt;dd&gt;{values.newsletter ? &#x27;Yes&#x27; : &#x27;No&#x27;}&lt;/dd&gt;
+          &lt;/dl&gt;
+        &lt;/&gt;
+      )}
+
+      &lt;div className=&quot;actions&quot;&gt;
+        {step &gt; 0 &amp;&amp; &lt;button type=&quot;button&quot; className=&quot;save&quot; onClick={() =&gt; setStep(step - 1)}&gt;Previous&lt;/button&gt;}
+        &lt;button type=&quot;submit&quot; className=&quot;save&quot; disabled={!stepValid[step](values)}&gt;{step &lt; 2 ? &#x27;Next&#x27; : &#x27;Submit&#x27;}&lt;/button&gt;
+      &lt;/div&gt;
+      {done &amp;&amp; &lt;p role=&quot;status&quot;&gt;Registration submitted.&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}
+
+export default RegistrationWizard;</code></pre></div></details>
+</article>
+<article class="card" id="w13-3">
+<div class="card-head"><span class="badge">E1-3</span><div><h3>Form exercises</h3></div></div>
+<p class="goal"><b>Goal:</b> Three controlled-form exercises.</p>
+<ul class="sub"><li><b>Bio field:</b> a textarea limited to 200 characters</li><li><b>Contact form:</b> validation before sending</li><li><b>Skill picker:</b> choose at most 3 skills</li></ul>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/student-profile-editor/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/student-profile-editor/" target="_blank" rel="noopener"><img src="img/w13-mon-exercises.jpg" alt="Screenshot of Form exercises" loading="lazy"></a></div>
+<p class="result">In the live app, open the <b>Monday exercises</b> tab.</p>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/student-profile-editor/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/student-profile-editor" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/student-profile-editor/blob/main/src/components/Week13MondayExercises.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>Week13MondayExercises.js</code><span class="meta">105 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Week 13, Monday class: practice exercises
+import { useState } from &#x27;react&#x27;;
+
+// Exercise 1: textarea with a 200 character limit
+function BioField() {
+  const [bio, setBio] = useState(&#x27;&#x27;);
+  const MAX = 200;
+  const remaining = MAX - bio.length;
+
+  return (
+    &lt;div&gt;
+      &lt;textarea
+        aria-label=&quot;Your bio&quot;
+        value={bio}
+        onChange={(e) =&gt; setBio(e.target.value.slice(0, MAX))}
+        disabled={bio.length &gt;= MAX}
+        rows={4}
+        placeholder=&quot;Your bio&quot;
+      /&gt;
+      &lt;p style={{ color: remaining &lt; 20 ? &#x27;#a61b1b&#x27; : &#x27;#536173&#x27; }}&gt;{bio.length} / {MAX}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Exercise 2: contact form with validation
+function ContactForm() {
+  const [form, setForm] = useState({ name: &#x27;&#x27;, email: &#x27;&#x27;, message: &#x27;&#x27; });
+  const [errors, setErrors] = useState({});
+  const [sentBy, setSentBy] = useState(&#x27;&#x27;);
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setForm((p) =&gt; ({ ...p, [name]: value }));
+    setErrors((p) =&gt; ({ ...p, [name]: &#x27;&#x27; }));
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const errs = {};
+    if (!form.name.trim()) errs.name = &#x27;Name is required&#x27;;
+    if (!form.email.trim()) errs.email = &#x27;Email is required&#x27;;
+    if (!form.message.trim()) errs.message = &#x27;Message is required&#x27;;
+    if (Object.keys(errs).length) {
+      setErrors(errs);
+      return;
+    }
+    setSentBy(form.name);
+    setForm({ name: &#x27;&#x27;, email: &#x27;&#x27;, message: &#x27;&#x27; }); // reset the form
+  }
+
+  const props = (field, label) =&gt; ({
+    name: field, value: form[field], onChange: handleChange, placeholder: label, &#x27;aria-label&#x27;: label,
+  });
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      {sentBy &amp;&amp; &lt;p role=&quot;status&quot;&gt;Thank you, {sentBy}! We&#x27;ll be in touch.&lt;/p&gt;}
+      {[[&#x27;name&#x27;, &#x27;Name&#x27;], [&#x27;email&#x27;, &#x27;Email&#x27;], [&#x27;message&#x27;, &#x27;Message&#x27;]].map(([field, label]) =&gt; (
+        &lt;div className=&quot;field&quot; key={field}&gt;
+          {field === &#x27;message&#x27;
+            ? &lt;textarea {...props(field, label)} rows={4} /&gt;
+            : &lt;input {...props(field, label)} /&gt;}
+          {errors[field] &amp;&amp; &lt;p className=&quot;error&quot;&gt;{errors[field]}&lt;/p&gt;}
+        &lt;/div&gt;
+      ))}
+      &lt;button type=&quot;submit&quot; className=&quot;save&quot;&gt;Send&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+// Exercise 3: pick at most 3 skills
+const SKILLS = [&#x27;HTML&#x27;, &#x27;CSS&#x27;, &#x27;JavaScript&#x27;, &#x27;React&#x27;, &#x27;Node.js&#x27;, &#x27;Python&#x27;];
+
+function SkillPicker() {
+  const [selected, setSelected] = useState([]);
+
+  function toggle(skill, checked) {
+    setSelected((prev) =&gt; (checked ? [...prev, skill] : prev.filter((s) =&gt; s !== skill)));
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Selected: {selected.length} / 3&lt;/p&gt;
+      {selected.length &gt; 3 &amp;&amp; &lt;p className=&quot;error&quot;&gt;Please select at most 3 skills.&lt;/p&gt;}
+      {SKILLS.map((skill) =&gt; (
+        &lt;label key={skill} className=&quot;radio&quot;&gt;
+          &lt;input type=&quot;checkbox&quot; checked={selected.includes(skill)} onChange={(e) =&gt; toggle(skill, e.target.checked)} /&gt;
+          {skill}
+        &lt;/label&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+function Week13MondayExercises() {
+  return (
+    &lt;div className=&quot;exercises&quot;&gt;
+      &lt;section&gt;&lt;h2&gt;1. Bio field&lt;/h2&gt;&lt;BioField /&gt;&lt;/section&gt;
+      &lt;section&gt;&lt;h2&gt;2. Contact form&lt;/h2&gt;&lt;ContactForm /&gt;&lt;/section&gt;
+      &lt;section&gt;&lt;h2&gt;3. Skill picker&lt;/h2&gt;&lt;SkillPicker /&gt;&lt;/section&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Week13MondayExercises;</code></pre></div></details>
+</article>
+<article class="card" id="w13-4">
+<div class="card-head"><span class="badge">CH</span><div><h3>Course feedback form</h3></div></div>
+<p class="goal"><b>Goal:</b> Practice challenge: a feedback form with radio buttons, checkboxes and a comment counter.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/student-profile-editor/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/student-profile-editor/" target="_blank" rel="noopener"><img src="img/w13-feedback.jpg" alt="Screenshot of Course feedback form" loading="lazy"></a></div>
+<p class="result">In the live app, open the <b>Course feedback</b> tab.</p>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/student-profile-editor/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/student-profile-editor" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/student-profile-editor/blob/main/src/components/CourseFeedbackForm.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>CourseFeedbackForm.js</code><span class="meta">81 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">// Week 13, Monday class: practice challenge
+import { useState } from &#x27;react&#x27;;
+
+const TOPICS = [&#x27;HTML&#x27;, &#x27;CSS&#x27;, &#x27;JavaScript&#x27;, &#x27;Git&#x27;, &#x27;React&#x27;];
+const MAX = 300;
+const EMPTY = { name: &#x27;&#x27;, studentId: &#x27;&#x27;, rating: &#x27;&#x27;, topics: [], comments: &#x27;&#x27; };
+
+function CourseFeedbackForm() {
+  const [form, setForm] = useState(EMPTY);
+  const [error, setError] = useState(&#x27;&#x27;);
+  const [thanks, setThanks] = useState(&#x27;&#x27;);
+
+  const set = (field, value) =&gt; {
+    setForm((prev) =&gt; ({ ...prev, [field]: value }));
+    setThanks(&#x27;&#x27;);
+  };
+
+  const toggleTopic = (topic) =&gt;
+    set(&#x27;topics&#x27;, form.topics.includes(topic) ? form.topics.filter((t) =&gt; t !== topic) : [...form.topics, topic]);
+
+  // Bonus: the button stays disabled while a required field is empty.
+  const missing = !form.name.trim() || !form.studentId || !form.rating;
+
+  const submit = (e) =&gt; {
+    e.preventDefault();
+    if (missing) return;
+    if (!/^\d{8}$/.test(form.studentId)) {
+      setError(&#x27;Student ID must be exactly 8 digits.&#x27;);
+      return;
+    }
+    setError(&#x27;&#x27;);
+    setThanks(form.name.trim());
+    setForm(EMPTY);
+  };
+
+  return (
+    &lt;form onSubmit={submit} noValidate&gt;
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;fb-name&quot;&gt;Student name&lt;/label&gt;
+        &lt;input id=&quot;fb-name&quot; value={form.name} onChange={(e) =&gt; set(&#x27;name&#x27;, e.target.value)} /&gt;
+      &lt;/div&gt;
+
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;fb-id&quot;&gt;Student ID (8 digits)&lt;/label&gt;
+        &lt;input id=&quot;fb-id&quot; type=&quot;number&quot; value={form.studentId} onChange={(e) =&gt; { set(&#x27;studentId&#x27;, e.target.value); setError(&#x27;&#x27;); }} /&gt;
+        {error &amp;&amp; &lt;p className=&quot;error&quot; role=&quot;alert&quot;&gt;{error}&lt;/p&gt;}
+      &lt;/div&gt;
+
+      &lt;fieldset className=&quot;field&quot;&gt;
+        &lt;legend&gt;Rating&lt;/legend&gt;
+        {[5, 4, 3].map((stars) =&gt; (
+          &lt;label key={stars} className=&quot;radio&quot;&gt;
+            &lt;input type=&quot;radio&quot; name=&quot;rating&quot; aria-label={`${stars} stars`} checked={form.rating === stars} onChange={() =&gt; set(&#x27;rating&#x27;, stars)} /&gt;
+            {&#x27;⭐&#x27;.repeat(stars)}
+          &lt;/label&gt;
+        ))}
+      &lt;/fieldset&gt;
+
+      &lt;fieldset className=&quot;field&quot;&gt;
+        &lt;legend&gt;Topics covered well (optional)&lt;/legend&gt;
+        {TOPICS.map((topic) =&gt; (
+          &lt;label key={topic} className=&quot;radio&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; checked={form.topics.includes(topic)} onChange={() =&gt; toggleTopic(topic)} /&gt;
+            {topic}
+          &lt;/label&gt;
+        ))}
+      &lt;/fieldset&gt;
+
+      &lt;div className=&quot;field&quot;&gt;
+        &lt;label htmlFor=&quot;fb-comments&quot;&gt;Comments&lt;/label&gt;
+        &lt;textarea id=&quot;fb-comments&quot; rows=&quot;4&quot; maxLength={MAX} value={form.comments} onChange={(e) =&gt; set(&#x27;comments&#x27;, e.target.value)} /&gt;
+        &lt;p className=&quot;count&quot;&gt;{form.comments.length} / {MAX}&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;button type=&quot;submit&quot; className=&quot;save&quot; disabled={missing}&gt;Send feedback&lt;/button&gt;
+      {thanks &amp;&amp; &lt;p role=&quot;status&quot;&gt;Thank you, {thanks}!&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}
+
+export default CourseFeedbackForm;</code></pre></div></details>
+</article>
+</section><section class="section"><h2>Friday: React Router</h2>
+<article class="card" id="w13-5">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Portfolio with React Router</h3></div></div>
+<p class="goal"><b>Goal:</b> My portfolio as a single-page app with nested routes and a project detail page.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/portfolio-react/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/portfolio-react/" target="_blank" rel="noopener"><img src="img/w13-portfolio.jpg" alt="Screenshot of Portfolio with React Router" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/portfolio-react/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/portfolio-react" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/portfolio-react/blob/main/src/App.jsx" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>App.jsx</code><span class="meta">24 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { Link, Route, Routes } from &#x27;react-router-dom&#x27;;
+import Layout from &#x27;./Layout&#x27;;
+import Home from &#x27;./pages/Home&#x27;;
+import About from &#x27;./pages/About&#x27;;
+import Projects from &#x27;./pages/Projects&#x27;;
+import ProjectDetail from &#x27;./pages/ProjectDetail&#x27;;
+import Contact from &#x27;./pages/Contact&#x27;;
+
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route element={&lt;Layout /&gt;}&gt;
+        &lt;Route index element={&lt;Home /&gt;} /&gt;
+        &lt;Route path=&quot;about&quot; element={&lt;About /&gt;} /&gt;
+        &lt;Route path=&quot;projects&quot; element={&lt;Projects /&gt;} /&gt;
+        &lt;Route path=&quot;projects/:id&quot; element={&lt;ProjectDetail /&gt;} /&gt;
+        &lt;Route path=&quot;contact&quot; element={&lt;Contact /&gt;} /&gt;
+        &lt;Route path=&quot;*&quot; element={&lt;p&gt;Page not found. &lt;Link to=&quot;/&quot;&gt;Go home&lt;/Link&gt;&lt;/p&gt;} /&gt;
+      &lt;/Route&gt;
+    &lt;/Routes&gt;
+  );
+}
+
+export default App;</code></pre></div></details>
+<details class="code"><summary>Show code <code>ProjectDetail.jsx</code><span class="meta">25 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { Link, useParams } from &#x27;react-router-dom&#x27;;
+import { projects } from &#x27;../data&#x27;;
+
+function ProjectDetail() {
+  const { id } = useParams();
+  const project = projects.find((p) =&gt; p.id === id);
+
+  if (!project) {
+    return &lt;p&gt;Project not found. &lt;Link to=&quot;/projects&quot;&gt;Back to projects&lt;/Link&gt;&lt;/p&gt;;
+  }
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;{project.title}&lt;/h1&gt;
+      &lt;ul className=&quot;chips&quot;&gt;{project.tech.map((t) =&gt; &lt;li key={t}&gt;{t}&lt;/li&gt;)}&lt;/ul&gt;
+      &lt;p&gt;{project.description}&lt;/p&gt;
+      {/* These leave the app, so they are normal links. */}
+      &lt;p&gt;&lt;a href={project.github}&gt;Code on GitHub&lt;/a&gt;&lt;/p&gt;
+      {project.demo &amp;&amp; &lt;p&gt;&lt;a href={project.demo}&gt;Live demo&lt;/a&gt;&lt;/p&gt;}
+      &lt;Link to=&quot;/projects&quot;&gt;← Back to projects&lt;/Link&gt;
+    &lt;/&gt;
+  );
+}
+
+export default ProjectDetail;</code></pre></div></details>
+</article>
+<article class="card" id="w13-6">
+<div class="card-head"><span class="badge">CH</span><div><h3>Course catalog</h3></div></div>
+<p class="goal"><b>Goal:</b> Practice challenge: a course list, a detail page per course and a 404 page.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">yorqinx.github.io/portfolio-react/course-catalog/</span><span class="frame-tag">screenshot</span></div>
+<a class="shot" href="https://yorqinx.github.io/portfolio-react/course-catalog/" target="_blank" rel="noopener"><img src="img/w13-catalog.jpg" alt="Screenshot of Course catalog" loading="lazy"></a></div>
+<div class="actions"><a class="btn primary" href="https://yorqinx.github.io/portfolio-react/course-catalog/" target="_blank" rel="noopener">Open live app ↗</a><a class="btn" href="https://github.com/YorqinX/portfolio-react" target="_blank" rel="noopener">Repository ↗</a><a class="btn" href="https://github.com/YorqinX/portfolio-react/blob/main/week13-friday-course-catalog/src/App.js" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>App.js</code><span class="meta">92 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">import { Link, NavLink, Outlet, Route, Routes, useParams } from &#x27;react-router-dom&#x27;;
+import courses from &#x27;./courses&#x27;;
+
+// Navbar shared by every page. NavLink adds the &quot;active&quot; class by itself.
+function Layout() {
+  return (
+    &lt;&gt;
+      &lt;nav aria-label=&quot;Primary&quot;&gt;
+        &lt;NavLink to=&quot;/&quot; end&gt;Home&lt;/NavLink&gt;
+        &lt;NavLink to=&quot;/courses&quot;&gt;Courses&lt;/NavLink&gt;
+        &lt;NavLink to=&quot;/about&quot;&gt;About&lt;/NavLink&gt;
+      &lt;/nav&gt;
+      &lt;main&gt;
+        &lt;Outlet /&gt;
+      &lt;/main&gt;
+    &lt;/&gt;
+  );
+}
+
+function Home() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Welcome to the Course Catalog&lt;/h1&gt;
+      &lt;p&gt;&lt;Link to=&quot;/courses&quot;&gt;Browse courses&lt;/Link&gt; or read &lt;Link to=&quot;/about&quot;&gt;about this app&lt;/Link&gt;.&lt;/p&gt;
+    &lt;/&gt;
+  );
+}
+
+function Courses() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Courses&lt;/h1&gt;
+      &lt;ul&gt;
+        {courses.map((course) =&gt; (
+          &lt;li key={course.id}&gt;
+            &lt;Link to={`/courses/${course.id}`}&gt;{course.title}&lt;/Link&gt; by {course.instructor}
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/&gt;
+  );
+}
+
+function CourseDetail() {
+  const { id } = useParams();
+  const course = courses.find((c) =&gt; c.id === Number(id)); // URL values are strings
+
+  if (!course) return &lt;NotFound /&gt;;
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;{course.title}&lt;/h1&gt;
+      &lt;p&gt;Instructor: {course.instructor}&lt;/p&gt;
+      &lt;p&gt;Credits: {course.credits}&lt;/p&gt;
+      &lt;Link to=&quot;/courses&quot;&gt;Back to courses&lt;/Link&gt;
+    &lt;/&gt;
+  );
+}
+
+function About() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;About&lt;/h1&gt;
+      &lt;p&gt;A small React Router practice app that lists courses and shows their details.&lt;/p&gt;
+    &lt;/&gt;
+  );
+}
+
+function NotFound() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;404: Page not found&lt;/h1&gt;
+      &lt;Link to=&quot;/&quot;&gt;Back to home&lt;/Link&gt;
+    &lt;/&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route element={&lt;Layout /&gt;}&gt;
+        &lt;Route index element={&lt;Home /&gt;} /&gt;
+        &lt;Route path=&quot;courses&quot; element={&lt;Courses /&gt;} /&gt;
+        &lt;Route path=&quot;courses/:id&quot; element={&lt;CourseDetail /&gt;} /&gt;
+        &lt;Route path=&quot;about&quot; element={&lt;About /&gt;} /&gt;
+        &lt;Route path=&quot;*&quot; element={&lt;NotFound /&gt;} /&gt;
+      &lt;/Route&gt;
+    &lt;/Routes&gt;
+  );
+}
+
+export default App;</code></pre></div></details>
+</article>
+<article class="card" id="w13-7">
+<div class="card-head"><span class="badge">E1</span><div><h3>What does `<Link to="/profile">` do differently from `<a href="/profile">` in a React SPA?</h3></div></div>
+<div class="answer"><p><code>&lt;Link&gt;</code> uses React Router's history API to update the URL and re-render only the matched component. There is no full page reload and no network request, and React state is preserved.</p>
+<p><code>&lt;a href&gt;</code> causes a full browser navigation: a new HTTP request is sent, the entire page (including index.html) is re-fetched and re-parsed, and all React state is lost.</p></div>
+</article>
+<article class="card" id="w13-8">
+<div class="card-head"><span class="badge">E2</span><div><h3>You have a route `/products/:productId/reviews/:reviewId`. Write the `useParams` call to read both parameters.</h3></div></div>
+<div class="answer"><pre><code class="language-jsx">import { useParams } from 'react-router-dom';
+
+function ReviewDetail() {
+  const { productId, reviewId } = useParams();
+  // /products/42/reviews/7 → productId=&quot;42&quot;, reviewId=&quot;7&quot;
+  return &lt;h2&gt;Review {reviewId} for Product {productId}&lt;/h2&gt;;
+}
+</code></pre>
+<p><code>useParams</code> returns strings. Convert with <code>Number(productId)</code> if you need a number.</p></div>
+</article>
+<article class="card" id="w13-9">
+<div class="card-head"><span class="badge">E3</span><div><h3>After a form submission succeeds, redirect to `/success` and prevent going back to the form with the back button.</h3></div></div>
+<div class="answer"><pre><code class="language-jsx">const navigate = useNavigate();
+
+// After successful submit:
+navigate('/success', { replace: true });
+</code></pre>
+<p><code>replace: true</code> replaces the current history entry instead of pushing a new one, so pressing Back skips the form page.</p></div>
+</article>
+<article class="card" id="w13-10">
+<div class="card-head"><span class="badge">E4</span><div><h3>What is the purpose of `<Outlet />`, and where does it go?</h3></div></div>
+<div class="answer"><p><code>&lt;Outlet /&gt;</code> is a placeholder inside a parent (layout) component that tells React Router where to render the matched child route's element. It goes inside the layout component, for example between a navbar and a footer.</p></div>
+</article>
+</section>
+    <footer class="foot"><a href="week12.html">← Week 12: React state and effects</a><a href="week14.html">Week 14: APIs and Node.js →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>

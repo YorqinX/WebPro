@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 7: Joke server site | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 7 of my Web Programming course: Fetching data from an online API: a joke fetcher that loads jokes, handles errors and keeps favourites.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" aria-current="page" title="Week 7: Joke server site">W7</a><a href="week8.html" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" title="Week 10: Portfolio site">W10</a><a href="week11.html" title="Week 11: React components and props">W11</a><a href="week12.html" title="Week 12: React state and effects">W12</a><a href="week13.html" title="Week 13: Forms and React Router">W13</a><a href="week14.html" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 7</p>
+      <h1>Joke server site</h1>
+      <p class="lead">Fetching data from an online API: a joke fetcher that loads jokes, handles errors and keeps favourites.</p>
+      <ul class="chips"><li>fetch</li><li>async / await</li><li>JSON</li><li>error handling</li><li>localStorage</li></ul>
+      <div class="stats"><div><strong>1</strong>homework</div><div><strong>1</strong>live demos</div></div>
+      <ul class="toc"><li><a href="#w7-1"><span class="num">HW</span>Joke Fetcher</a></li></ul>
+    </section>
+    <section class="section"><h2>Homework</h2>
+<p class="muted">The page fetches real jokes from an online API, so the demo needs internet.</p>
+<article class="card" id="w7-1">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Joke Fetcher</h3><div class="file">index.html</div></div></div>
+<p class="goal"><b>Goal:</b> Fetch jokes from a public API, show loading and error states, and save favourites in the browser.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">week6homework/index.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w7-1" src="../week6homework/index.html" title="Live demo: Joke Fetcher" loading="lazy" style="height:680px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../week6homework/index.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w7-1">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/week6homework/index.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>index.html</code><span class="meta">392 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,viewport-fit=cover&quot;&gt;
+&lt;title&gt;Joke Fetcher&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+/* Layout: one centred column. A stage-style joke card on top, favourites shelf below, fetch pattern in a collapsible at the end. */
+:root{
+  --bg:#e8ecf1;
+  --surface:#ffffff;
+  --surface-2:#f2f5f9;
+  --ink:#10151c;
+  --muted:#556170;
+  --line:#cbd3de;
+  --accent:#c2255c;
+  --accent-ink:#ffffff;
+  --accent-soft:#fbe3ec;
+  --bad:#b42318;
+  --bad-soft:#fde8e6;
+  --code-bg:#121923;
+  --code-ink:#d5deea;
+  --font-display:&#x27;Familjen Grotesk&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,sans-serif;
+  --font-body:&#x27;Familjen Grotesk&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,sans-serif;
+  --font-mono:&#x27;IBM Plex Mono&#x27;,ui-monospace,&#x27;SFMono-Regular&#x27;,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=&quot;light&quot;]){
+    --bg:#0d1218;
+    --surface:#161d27;
+    --surface-2:#1d2631;
+    --ink:#edf1f6;
+    --muted:#9aa7b6;
+    --line:#2b3643;
+    --accent:#ff6b9a;
+    --accent-ink:#2a0414;
+    --accent-soft:#3a1626;
+    --bad:#ff8a80;
+    --bad-soft:#3b1a17;
+    --code-bg:#0a0f15;
+    --code-ink:#d5deea;
+    color-scheme:dark;
+  }
+}
+:root[data-theme=&quot;dark&quot;]{
+  --bg:#0d1218;
+  --surface:#161d27;
+  --surface-2:#1d2631;
+  --ink:#edf1f6;
+  --muted:#9aa7b6;
+  --line:#2b3643;
+  --accent:#ff6b9a;
+  --accent-ink:#2a0414;
+  --accent-soft:#3a1626;
+  --bad:#ff8a80;
+  --bad-soft:#3b1a17;
+  --code-bg:#0a0f15;
+  --code-ink:#d5deea;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:32px 64px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+
+/* header */
+.top{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,6vw,2.9rem);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:60ch}
+
+/* joke card */
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.chip{font-family:var(--font-mono);font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
+.chip.live{color:var(--accent);border-color:var(--accent)}
+.joke-id{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.stage-body{display:flex;flex-direction:column;gap:20px;padding:24px 20px 20px}
+.block{display:flex;flex-direction:column;gap:6px;min-width:0}
+.label{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.setup{margin:0;font-family:var(--font-display);font-weight:500;font-size:clamp(1.3rem,3.6vw,1.65rem);line-height:1.25;overflow-wrap:anywhere}
+.punch{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(1.45rem,4.2vw,1.95rem);line-height:1.2;color:var(--accent);overflow-wrap:anywhere}
+.punch-block{border-left:3px solid var(--accent);padding-left:14px}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px 20px}
+button{font-family:inherit;font-size:15px;font-weight:600;border-radius:9px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:background .15s,border-color .15s,transform .1s}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.primary:hover:not(:disabled){background:var(--accent);border-color:var(--ink)}
+.small{font-size:13px;padding:6px 12px}
+
+/* status line + spinner */
+.status{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.status[hidden]{display:none!important}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){
+  .spinner{animation-duration:2.4s}
+  button{transition:none}
+}
+
+/* error */
+.error{margin:0 20px 20px;padding:14px 16px;border-radius:10px;background:var(--bad-soft);border:1px solid var(--bad);display:flex;flex-direction:column;gap:10px}
+.error[hidden]{display:none!important}
+.error strong{color:var(--bad)}
+.error p{margin:0}
+.error code{font-family:var(--font-mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.error-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+/* favourites */
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+h2{margin:0;font-family:var(--font-display);font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.count{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.favs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fav{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fav-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.fav-setup{margin:0;font-weight:500;overflow-wrap:anywhere}
+.fav-punch{margin:0;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.empty{margin:0;padding:18px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+
+/* code */
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style-position:inside}
+.code{margin:0;padding:16px;background:var(--code-bg);color:var(--code-ink);font-family:var(--font-mono);font-size:12.5px;line-height:1.75;overflow-x:auto;border-radius:0 0 11px 11px}
+
+.foot{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+
+@media (max-width:480px){
+  .fav{flex-direction:column}
+  .actions button{flex:1 1 100%}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;header class=&quot;top&quot;&gt;
+    &lt;span class=&quot;eyebrow&quot;&gt;Web Programming · Week 6 · fetch() and async/await&lt;/span&gt;
+    &lt;h1&gt;Joke Fetcher&lt;/h1&gt;
+    &lt;p class=&quot;lede&quot;&gt;Press the button and the page asks a joke server for a new joke. The page does not reload.&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;main style=&quot;display:flex;flex-direction:column;gap:28px&quot;&gt;
+    &lt;section class=&quot;stage&quot; aria-labelledby=&quot;stage-title&quot;&gt;
+      &lt;h2 id=&quot;stage-title&quot; hidden&gt;Current joke&lt;/h2&gt;
+      &lt;div class=&quot;stage-head&quot;&gt;
+        &lt;span class=&quot;chip&quot; id=&quot;sourceChip&quot;&gt;Example joke&lt;/span&gt;
+        &lt;span class=&quot;joke-id&quot; id=&quot;jokeMeta&quot;&gt;Press Load Joke for a live one&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;stage-body&quot;&gt;
+        &lt;div class=&quot;block&quot;&gt;
+          &lt;span class=&quot;label&quot;&gt;Setup&lt;/span&gt;
+          &lt;p class=&quot;setup&quot; id=&quot;jokeSetup&quot;&gt;Why do programmers prefer dark mode?&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;block punch-block&quot;&gt;
+          &lt;span class=&quot;label&quot;&gt;Punchline&lt;/span&gt;
+          &lt;p class=&quot;punch&quot; id=&quot;jokePunch&quot;&gt;Because light attracts bugs.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;actions&quot;&gt;
+        &lt;button class=&quot;primary&quot; id=&quot;loadBtn&quot; type=&quot;button&quot;&gt;Load Joke&lt;/button&gt;
+        &lt;button id=&quot;saveBtn&quot; type=&quot;button&quot;&gt;Save Favourite&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;status&quot; id=&quot;status&quot; role=&quot;status&quot; aria-live=&quot;polite&quot; hidden&gt;
+        &lt;span class=&quot;spinner&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;span id=&quot;statusText&quot;&gt;Loading…&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;error&quot; id=&quot;error&quot; role=&quot;alert&quot; hidden&gt;
+        &lt;p&gt;&lt;strong&gt;That did not work.&lt;/strong&gt; &lt;span id=&quot;errorText&quot;&gt;The joke server could not be reached. Check your connection and try again.&lt;/span&gt;&lt;/p&gt;
+        &lt;code id=&quot;errorDetail&quot;&gt;&lt;/code&gt;
+        &lt;div class=&quot;error-actions&quot;&gt;
+          &lt;button class=&quot;small&quot; id=&quot;retryBtn&quot; type=&quot;button&quot;&gt;Try again&lt;/button&gt;
+          &lt;button class=&quot;small&quot; id=&quot;sampleBtn&quot; type=&quot;button&quot;&gt;Show a sample joke instead&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section aria-labelledby=&quot;favs-title&quot;&gt;
+      &lt;div class=&quot;shelf-head&quot;&gt;
+        &lt;h2 id=&quot;favs-title&quot;&gt;Saved favourites&lt;/h2&gt;
+        &lt;span class=&quot;count&quot; id=&quot;favCount&quot;&gt;0 saved&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;ul class=&quot;favs&quot; id=&quot;favList&quot;&gt;&lt;/ul&gt;
+      &lt;p class=&quot;empty&quot; id=&quot;favEmpty&quot;&gt;Nothing saved yet. Load a joke you like and press Save Favourite. Saved jokes stay in this browser.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;details&gt;
+      &lt;summary&gt;The code behind the button&lt;/summary&gt;
+      &lt;pre class=&quot;code&quot;&gt;async function loadJoke() {
+  showLoading();                       // &quot;Loading…&quot; + spinner
+  try {
+    const res = await fetch(API_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);  // 404/500 do not throw by themselves
+    const data = await res.json();
+    showJoke(data.setup, data.punchline);
+  } catch (err) {
+    showError(err);                    // friendly message
+  } finally {
+    hideLoading();                     // always runs
+  }
+}&lt;/pre&gt;
+    &lt;/details&gt;
+  &lt;/main&gt;
+
+  &lt;footer class=&quot;foot&quot;&gt;Data from v2.jokeapi.dev/joke/Programming,Misc&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function () {
+  var API_URL = &#x27;https://v2.jokeapi.dev/joke/Programming,Misc?safe-mode&amp;type=twopart&#x27;;
+  var STORE_KEY = &#x27;joke-fetcher-favourites&#x27;;
+  var TIMEOUT_MS = 10000;
+
+  var SAMPLES = [
+    { id: &#x27;sample-1&#x27;, setup: &#x27;Why do programmers prefer dark mode?&#x27;, punchline: &#x27;Because light attracts bugs.&#x27; },
+    { id: &#x27;sample-2&#x27;, setup: &#x27;Why did the developer go broke?&#x27;, punchline: &#x27;He used up all his cache.&#x27; },
+    { id: &#x27;sample-3&#x27;, setup: &#x27;What is a Promise afraid of?&#x27;, punchline: &#x27;Being rejected.&#x27; },
+    { id: &#x27;sample-4&#x27;, setup: &#x27;How many programmers does it take to change a light bulb?&#x27;, punchline: &#x27;None. That is a hardware problem.&#x27; },
+    { id: &#x27;sample-5&#x27;, setup: &#x27;Why was the JavaScript developer sad?&#x27;, punchline: &#x27;He did not know how to null his feelings.&#x27; },
+    { id: &#x27;sample-6&#x27;, setup: &#x27;Why did the function return early?&#x27;, punchline: &#x27;It had nothing left to await.&#x27; }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    setup: $(&#x27;jokeSetup&#x27;), punch: $(&#x27;jokePunch&#x27;), meta: $(&#x27;jokeMeta&#x27;), chip: $(&#x27;sourceChip&#x27;),
+    load: $(&#x27;loadBtn&#x27;), save: $(&#x27;saveBtn&#x27;),
+    status: $(&#x27;status&#x27;), statusText: $(&#x27;statusText&#x27;),
+    error: $(&#x27;error&#x27;), errorText: $(&#x27;errorText&#x27;), errorDetail: $(&#x27;errorDetail&#x27;),
+    retry: $(&#x27;retryBtn&#x27;), sample: $(&#x27;sampleBtn&#x27;),
+    favList: $(&#x27;favList&#x27;), favEmpty: $(&#x27;favEmpty&#x27;), favCount: $(&#x27;favCount&#x27;)
+  };
+
+  var current = { id: &#x27;sample-1&#x27;, setup: el.setup.textContent, punchline: el.punch.textContent };
+  var sampleIndex = 0;
+  var favourites = readFavs();
+
+  /* ---------- storage (always wrapped, may be unavailable) ---------- */
+  function readFavs() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function writeFavs() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(favourites)); } catch (e) {}
+  }
+
+  /* ---------- helpers ---------- */
+  function keyFor(j) { return String(j.id) + &#x27;|&#x27; + j.setup; }
+  function isSaved(j) {
+    return favourites.some(function (f) { return keyFor(f) === keyFor(j); });
+  }
+
+  function showLoading() {
+    el.error.hidden = true;
+    el.status.hidden = false;
+    el.statusText.textContent = &#x27;Loading…&#x27;;
+    el.load.disabled = true;
+    el.save.disabled = true;
+    el.load.textContent = &#x27;Loading…&#x27;;
+  }
+  function hideLoading() {
+    el.status.hidden = true;
+    el.load.disabled = false;
+    el.load.textContent = &#x27;Load Another Joke&#x27;;
+    updateSaveButton();
+  }
+
+  function showJoke(joke, source) {
+    current = joke;
+    el.setup.textContent = joke.setup;
+    el.punch.textContent = joke.punchline;
+    if (source === &#x27;live&#x27;) {
+      el.chip.textContent = &#x27;Live from the server&#x27;;
+      el.chip.className = &#x27;chip live&#x27;;
+      el.meta.textContent = (joke.type ? joke.type + &#x27; · &#x27; : &#x27;&#x27;) + &#x27;id &#x27; + joke.id;
+    } else {
+      el.chip.textContent = &#x27;Sample joke&#x27;;
+      el.chip.className = &#x27;chip&#x27;;
+      el.meta.textContent = &#x27;Built into this page, not from the server&#x27;;
+    }
+    el.error.hidden = true;
+    updateSaveButton();
+  }
+
+  function showError(err) {
+    var name = err &amp;&amp; err.name;
+    el.errorText.textContent = name === &#x27;AbortError&#x27;
+      ? &#x27;The joke server took too long to answer. Try again in a moment.&#x27;
+      : &#x27;The joke server could not be reached. Check your connection and try again.&#x27;;
+    el.errorDetail.textContent = (err &amp;&amp; err.message) ? &#x27;Details: &#x27; + err.message : &#x27;&#x27;;
+    el.error.hidden = false;
+  }
+
+  function updateSaveButton() {
+    var saved = isSaved(current);
+    el.save.disabled = saved;
+    el.save.textContent = saved ? &#x27;Saved ✓&#x27; : &#x27;Save Favourite&#x27;;
+  }
+
+  /* ---------- the fetch pattern from the study guide ---------- */
+  async function loadJoke() {
+    showLoading();
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
+    try {
+      var res = await fetch(API_URL, { signal: ctrl.signal });
+      if (!res.ok) throw new Error(&#x27;HTTP &#x27; + res.status);
+      var data = await res.json();
+      if (!data || data.error || !data.setup || !data.delivery) throw new Error(&#x27;Unexpected data from server&#x27;);
+showJoke({ id: data.id, type: data.category, setup: data.setup, punchline: data.delivery }, &#x27;live&#x27;);
+    } catch (err) {
+      showError(err);
+    } finally {
+      clearTimeout(timer);
+      hideLoading();
+    }
+  }
+
+  function showSample() {
+    var s = SAMPLES[sampleIndex % SAMPLES.length];
+    sampleIndex += 1;
+    showJoke(s, &#x27;sample&#x27;);
+  }
+
+  /* ---------- favourites ---------- */
+  function saveCurrent() {
+    if (isSaved(current)) return;
+    favourites.unshift({ id: current.id, setup: current.setup, punchline: current.punchline });
+    writeFavs();
+    renderFavs();
+    updateSaveButton();
+  }
+  function removeFav(key) {
+    favourites = favourites.filter(function (f) { return keyFor(f) !== key; });
+    writeFavs();
+    renderFavs();
+    updateSaveButton();
+  }
+  function renderFavs() {
+    el.favList.textContent = &#x27;&#x27;;
+    favourites.forEach(function (f) {
+      var li = document.createElement(&#x27;li&#x27;);
+      li.className = &#x27;fav&#x27;;
+      var text = document.createElement(&#x27;div&#x27;);
+      text.className = &#x27;fav-text&#x27;;
+      var s = document.createElement(&#x27;p&#x27;); s.className = &#x27;fav-setup&#x27;; s.textContent = f.setup;
+      var p = document.createElement(&#x27;p&#x27;); p.className = &#x27;fav-punch&#x27;; p.textContent = f.punchline;
+      text.appendChild(s); text.appendChild(p);
+      var btn = document.createElement(&#x27;button&#x27;);
+      btn.type = &#x27;button&#x27;; btn.className = &#x27;small&#x27;; btn.textContent = &#x27;Remove&#x27;;
+      btn.setAttribute(&#x27;aria-label&#x27;, &#x27;Remove saved joke: &#x27; + f.setup);
+      btn.addEventListener(&#x27;click&#x27;, function () { removeFav(keyFor(f)); });
+      li.appendChild(text); li.appendChild(btn);
+      el.favList.appendChild(li);
+    });
+    el.favEmpty.hidden = favourites.length &gt; 0;
+    el.favCount.textContent = favourites.length + &#x27; saved&#x27;;
+  }
+
+  el.load.addEventListener(&#x27;click&#x27;, loadJoke);
+  el.retry.addEventListener(&#x27;click&#x27;, loadJoke);
+  el.sample.addEventListener(&#x27;click&#x27;, showSample);
+  el.save.addEventListener(&#x27;click&#x27;, saveCurrent);
+
+  renderFavs();
+  updateSaveButton();
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+</section>
+    <footer class="foot"><a href="week4.html">← Week 4: JavaScript and the DOM</a><a href="week8.html">Week 8: Forms and validation →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>

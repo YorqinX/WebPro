@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 8: Forms and validation | Yorqin, Web Programming</title>
+  <meta name="description" content="Week 8 of my Web Programming course: HTML forms with labels, input types and built-in validation, styled with :valid and :invalid.">
+  <meta name="theme-color" content="#070b14">
+  <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="week.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">Y</span><span>Yorqin</span></a>
+      <nav aria-label="Pages">
+        <a href="../index.html#assignments">All weeks</a>
+        <a class="hide-sm" href="../index.html#projects">Projects</a>
+        <a class="hide-sm" href="https://github.com/YorqinX">GitHub ↗</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <nav class="week-switch" aria-label="Weeks"><a href="week1.html" title="Week 1: HTML basics">W1</a><a href="week2.html" title="Week 2: Semantic HTML">W2</a><a href="week3.html" title="Week 3: CSS fundamentals">W3</a><a href="week4.html" title="Week 4: JavaScript and the DOM">W4</a><a href="week7.html" title="Week 7: Joke server site">W7</a><a href="week8.html" aria-current="page" title="Week 8: Forms and validation">W8</a><a href="week9.html" title="Week 9: Performance audit">W9</a><a href="week10.html" title="Week 10: Portfolio site">W10</a><a href="week11.html" title="Week 11: React components and props">W11</a><a href="week12.html" title="Week 12: React state and effects">W12</a><a href="week13.html" title="Week 13: Forms and React Router">W13</a><a href="week14.html" title="Week 14: APIs and Node.js">W14</a><a href="week15.html" title="Week 15: Express">W15</a></nav>
+    <section class="hero">
+      <p class="eyebrow">K0126002 · Web Programming · Week 8</p>
+      <h1>Forms and validation</h1>
+      <p class="lead">HTML forms with labels, input types and built-in validation, styled with :valid and :invalid.</p>
+      <ul class="chips"><li>form</li><li>label</li><li>input types</li><li>pattern</li><li>required</li><li>:invalid</li></ul>
+      <div class="stats"><div><strong>3</strong>exercises</div><div><strong>1</strong>homework</div><div><strong>4</strong>live demos</div></div>
+      <ul class="toc"><li><a href="#w8-1"><span class="num">E1</span>Sign-in form</a></li><li><a href="#w8-2"><span class="num">E2</span>Input validation</a></li><li><a href="#w8-3"><span class="num">E3</span>Validation styles</a></li><li><a href="#w8-4"><span class="num">HW</span>Student registration</a></li></ul>
+    </section>
+    <section class="section"><h2>Class practice</h2>
+<p class="muted">Try submitting the forms empty to see the browser validation.</p>
+<article class="card" id="w8-1">
+<div class="card-head"><span class="badge">E1</span><div><h3>Sign-in form</h3><div class="file">ex1.html</div></div></div>
+<p class="goal"><b>Goal:</b> A login form where every input has a matching label.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">week8/ex1.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w8-1" src="../week8/ex1.html" title="Live demo: Sign-in form" loading="lazy" style="height:260px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../week8/ex1.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w8-1">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/week8/ex1.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex1.html</code><span class="meta">14 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;form method=&quot;post&quot; action=&quot;/login&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+
+  &lt;label for=&quot;pw&quot;&gt;Password&lt;/label&gt;
+  &lt;input type=&quot;password&quot; id=&quot;pw&quot; name=&quot;password&quot; required&gt;
+
+  &lt;div class=&quot;checkbox-row&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; id=&quot;remember&quot; name=&quot;remember&quot;&gt;
+    &lt;label for=&quot;remember&quot;&gt;Remember me&lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Sign In&lt;/button&gt;
+&lt;/form&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w8-2">
+<div class="card-head"><span class="badge">E2</span><div><h3>Input validation</h3><div class="file">ex2.html</div></div></div>
+<p class="goal"><b>Goal:</b> Use pattern, minlength, min, max and required to validate input without JavaScript.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">week8/ex2.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w8-2" src="../week8/ex2.html" title="Live demo: Input validation" loading="lazy" style="height:380px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../week8/ex2.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w8-2">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/week8/ex2.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex2.html</code><span class="meta">32 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Week 8 Exercise 2: Input Validation&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Input Validation&lt;/h1&gt;
+
+    &lt;label for=&quot;sid&quot;&gt;Student ID&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;sid&quot; name=&quot;student_id&quot;
+           pattern=&quot;\d{9}&quot;
+           required
+           title=&quot;Enter your 9-digit student ID&quot;
+           placeholder=&quot;202542345&quot;&gt;
+
+    &lt;label for=&quot;r-email&quot;&gt;Email&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;r-email&quot; name=&quot;email&quot;
+           required placeholder=&quot;name@gmail.com&quot;&gt;
+
+    &lt;label for=&quot;r-pw&quot;&gt;Password&lt;/label&gt;
+    &lt;input type=&quot;password&quot; id=&quot;r-pw&quot; name=&quot;password&quot;
+           minlength=&quot;8&quot; required&gt;
+
+    &lt;label for=&quot;r-age&quot;&gt;Age&lt;/label&gt;
+    &lt;input type=&quot;number&quot; id=&quot;r-age&quot; name=&quot;age&quot;
+           min=&quot;16&quot; max=&quot;100&quot; required&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+<article class="card" id="w8-3">
+<div class="card-head"><span class="badge">E3</span><div><h3>Validation styles</h3><div class="file">ex3.html</div></div></div>
+<p class="goal"><b>Goal:</b> Style valid and invalid fields with CSS pseudo-classes.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">week8/ex3.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w8-3" src="../week8/ex3.html" title="Live demo: Validation styles" loading="lazy" style="height:420px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../week8/ex3.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w8-3">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/week8/ex3.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>ex3.html</code><span class="meta">31 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html&gt;&lt;head&gt;
+&lt;style&gt;
+  body { font-family: system-ui; padding: 24px; max-width: 400px; }
+  label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 4px; margin-top: 14px; }
+  input {
+    width: 100%; padding: 10px 14px; font-size: 14px;
+    border: 2px solid #c8d4f0; border-radius: 8px;
+    outline: none; transition: all 0.2s;
+  }
+  button { margin-top: 16px; background: #1a56db; color: white; border: none;
+    padding: 11px 24px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 14px; }
+
+  /* ADD YOUR CSS VALIDATION STYLES BELOW */
+
+&lt;/style&gt;
+&lt;/head&gt;&lt;body&gt;
+&lt;h2&gt;Validation Styles Demo&lt;/h2&gt;
+&lt;form&gt;
+  &lt;label for=&quot;v-email&quot;&gt;Email (required)&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;v-email&quot; required placeholder=&quot;name@example.com&quot;&gt;
+
+  &lt;label for=&quot;v-pw&quot;&gt;Password (min 8 chars)&lt;/label&gt;
+  &lt;input type=&quot;password&quot; id=&quot;v-pw&quot; required minlength=&quot;8&quot; placeholder=&quot;At least 8 characters&quot;&gt;
+
+  &lt;label for=&quot;v-age&quot;&gt;Age (18–65)&lt;/label&gt;
+  &lt;input type=&quot;number&quot; id=&quot;v-age&quot; required min=&quot;18&quot; max=&quot;65&quot; placeholder=&quot;Your age&quot;&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Check Validation&lt;/button&gt;
+&lt;/form&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></div></details>
+</article>
+</section><section class="section"><h2>Homework</h2>
+<article class="card" id="w8-4">
+<div class="card-head"><span class="badge hw">HW</span><div><h3>Student registration</h3><div class="file">reg.html</div></div></div>
+<p class="goal"><b>Goal:</b> A complete registration form with fieldsets, many input types, validation and accessible error messages.</p>
+<div class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span>
+<span class="frame-url">week8/reg.html</span><span class="frame-tag">live</span></div>
+<iframe id="demo-w8-4" src="../week8/reg.html" title="Live demo: Student registration" loading="lazy" style="height:720px"></iframe></div>
+<div class="actions"><a class="btn primary" href="../week8/reg.html" target="_blank" rel="noopener">Open demo ↗</a>
+<button class="btn" type="button" data-reload="demo-w8-4">↻ Reload demo</button>
+<a class="btn" href="https://github.com/YorqinX/WebPro/blob/main/week8/reg.html" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>reg.html</code><span class="meta">248 lines</span></summary>
+<div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-xml">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Student Registration&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --valid: #2e9e5b;
+      --invalid: #d64545;
+      --border: #c9ced6;
+      --accent: #3b6ef5;
+      --bg: #f4f6fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 2rem 1rem;
+      color: #1d2330;
+    }
+
+    form {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 { margin-top: 0; font-size: 1.6rem; }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 0 0 1.5rem;
+      padding: 1rem 1.25rem 1.25rem;
+    }
+
+    legend {
+      padding: 0 0.5rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .field { margin-bottom: 1rem; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .req::after { content: &quot; *&quot;; color: var(--invalid); }
+
+    input[type=&quot;text&quot;],
+    input[type=&quot;date&quot;],
+    input[type=&quot;email&quot;],
+    input[type=&quot;password&quot;],
+    select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 110, 245, 0.2);
+    }
+
+    /* Valid / invalid states: only show once the user has typed something */
+    input:not(:placeholder-shown):valid {
+      border-color: var(--valid);
+      background: #f3fbf6;
+    }
+
+    input:not(:placeholder-shown):invalid {
+      border-color: var(--invalid);
+      background: #fdf4f4;
+    }
+
+    /* Date input has no placeholder, so use :valid/:invalid directly once filled */
+    input[type=&quot;date&quot;]:valid { border-color: var(--valid); }
+    input[type=&quot;date&quot;]:invalid { border-color: var(--invalid); }
+
+    /* Select: highlight when a real option is chosen */
+    select:required:valid { border-color: var(--valid); }
+    select:required:invalid { color: #777; }
+
+    .hint {
+      display: none;
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+      color: var(--invalid);
+    }
+
+    input:not(:placeholder-shown):invalid ~ .hint { display: block; }
+
+    .terms {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .terms input { width: 1.1rem; height: 1.1rem; }
+    .terms label { margin: 0; }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .range-row input[type=&quot;range&quot;] { flex: 1; accent-color: var(--accent); }
+
+    #rangeValue {
+      min-width: 2.5rem;
+      text-align: center;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    button:hover { background: #2b57d6; }
+
+    /* Disable the button until the whole form is valid */
+    form:invalid button { opacity: 0.5; cursor: not-allowed; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;form id=&quot;regForm&quot; method=&quot;post&quot; action=&quot;/register&quot;&gt;
+    &lt;h1&gt;Student Registration&lt;/h1&gt;
+
+    &lt;fieldset&gt;
+      &lt;legend&gt;Personal Info&lt;/legend&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;fullName&quot; class=&quot;req&quot;&gt;Full Name&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;fullName&quot; name=&quot;fullName&quot; placeholder=&quot;Jane Doe&quot; required&gt;
+        &lt;span class=&quot;hint&quot;&gt;Please enter your full name.&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;studentId&quot; class=&quot;req&quot;&gt;Student ID&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;studentId&quot; name=&quot;studentId&quot; placeholder=&quot;9 digits, e.g. 202312345&quot;
+               pattern=&quot;\d{9}&quot; inputmode=&quot;numeric&quot; required&gt;
+        &lt;span class=&quot;hint&quot;&gt;Student ID must be exactly 9 digits.&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;dob&quot;&gt;Date of Birth&lt;/label&gt;
+        &lt;input type=&quot;date&quot; id=&quot;dob&quot; name=&quot;dob&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;major&quot;&gt;Major&lt;/label&gt;
+        &lt;select id=&quot;major&quot; name=&quot;major&quot;&gt;
+          &lt;option value=&quot;&quot;&gt;-- Select a major --&lt;/option&gt;
+          &lt;option value=&quot;accounting&quot;&gt;Accounting&lt;/option&gt;
+          &lt;option value=&quot;finance&quot;&gt;Finance&lt;/option&gt;
+          &lt;option value=&quot;cs&quot;&gt;Computer Science&lt;/option&gt;
+          &lt;option value=&quot;business&quot;&gt;Business Administration&lt;/option&gt;
+          &lt;option value=&quot;engineering&quot;&gt;Engineering&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/fieldset&gt;
+
+    &lt;fieldset&gt;
+      &lt;legend&gt;Account Info&lt;/legend&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;email&quot; class=&quot;req&quot;&gt;Email&lt;/label&gt;
+        &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;you@example.com&quot; required&gt;
+        &lt;span class=&quot;hint&quot;&gt;Please enter a valid email address.&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;password&quot; class=&quot;req&quot;&gt;Password&lt;/label&gt;
+        &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot; placeholder=&quot;At least 8 characters&quot;
+               minlength=&quot;8&quot; required&gt;
+        &lt;span class=&quot;hint&quot;&gt;Password must be at least 8 characters.&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;phone&quot;&gt;Phone&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;phone&quot; name=&quot;phone&quot; placeholder=&quot;010-1234-5678&quot;
+               pattern=&quot;\d{3}-\d{4}-\d{4}&quot; inputmode=&quot;tel&quot;&gt;
+        &lt;span class=&quot;hint&quot;&gt;Format: 123-4567-8901&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;experience&quot;&gt;Years of coding experience&lt;/label&gt;
+        &lt;div class=&quot;range-row&quot;&gt;
+          &lt;input type=&quot;range&quot; id=&quot;experience&quot; name=&quot;experience&quot; min=&quot;0&quot; max=&quot;10&quot; value=&quot;0&quot; step=&quot;1&quot;&gt;
+          &lt;output id=&quot;rangeValue&quot; for=&quot;experience&quot;&gt;0&lt;/output&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/fieldset&gt;
+
+    &lt;div class=&quot;terms&quot;&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;terms&quot; name=&quot;terms&quot; value=&quot;agreed&quot; required&gt;
+      &lt;label for=&quot;terms&quot; class=&quot;req&quot;&gt;I agree to the terms&lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;script&gt;
+    const slider = document.getElementById(&#x27;experience&#x27;);
+    const display = document.getElementById(&#x27;rangeValue&#x27;);
+
+    function updateValue() {
+      display.textContent = slider.value;
+    }
+
+    slider.addEventListener(&#x27;input&#x27;, updateValue);
+    updateValue();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details>
+</article>
+</section>
+    <footer class="foot"><a href="week7.html">← Week 7: Joke server site</a><a href="week9.html">Week 9: Performance audit →</a></footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="week.js"></script>
+</body>
+</html>
