@@ -251,3 +251,9 @@ a { color: var(--accent-text); }
   .brand-text { font-size: 0.9rem; }
   .hero-inner { padding-block: 60px; }
 }
+
+/* Week archive: each box links straight to its week page */
+.week-link { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; font-weight: 700; color: var(--text); text-decoration: none; transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+.week-link span { font-family: var(--mono); color: var(--accent-text); font-size: 1.2rem; transition: transform 0.2s; }
+.week-link:hover { border-color: var(--accent); color: var(--accent-text); }
+.week-link:hover span { transform: translateX(4px); }
