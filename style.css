@@ -252,51 +252,27 @@ a { color: var(--accent-text); }
   .hero-inner { padding-block: 60px; }
 }
 
-/* Week archive: each box links straight to its week page */
-.week-link {
-  position: relative; display: flex; align-items: center; gap: 16px;
-  padding: 16px 16px 16px 16px; border-radius: 22px; text-decoration: none; color: var(--text);
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(135deg, var(--border), var(--border)) border-box;
-  border: 1.5px solid transparent;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-  transition: transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s, background 0.25s;
-  overflow: hidden; isolation: isolate;
+/* Week archive: each card links straight to its week page */
+.week-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 22px 22px 18px;
+  border-radius: 14px; border: 2px solid var(--text); background: var(--surface); color: var(--text);
+  text-decoration: none; box-shadow: 6px 6px 0 var(--text);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.week-link::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.25s;
-  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%);
+.wk-badge {
+  align-self: flex-start; font-family: var(--mono); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em;
+  padding: 3px 9px; border-radius: 7px; border: 2px solid var(--text); background: var(--accent); color: var(--on-accent);
+  margin-bottom: 10px;
 }
-.wk-num {
-  flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
-  font-family: var(--mono); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em;
-  color: var(--on-accent); background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent);
-  transition: transform 0.25s cubic-bezier(.2,.8,.2,1);
+.wk-title { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+.wk-desc { color: var(--muted); font-size: 0.98rem; line-height: 1.55; flex: 1; }
+.wk-open {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 14px;
+  font-family: var(--mono); font-weight: 700; font-size: 0.9rem;
 }
-.wk-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
-.wk-text small { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
-.wk-text strong { font-size: 1.05rem; font-weight: 700; margin-top: 3px; }
-.wk-go {
-  flex: none; margin-left: auto; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-  font-size: 1.05rem; color: var(--accent-text); border: 1.5px solid var(--border); background: var(--surface-2);
-  transition: all 0.25s cubic-bezier(.2,.8,.2,1);
-}
-.week-link:hover, .week-link:focus-visible {
-  transform: translateY(-4px);
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(135deg, var(--accent), var(--accent-2)) border-box;
-  box-shadow: 0 14px 34px color-mix(in srgb, var(--accent) 22%, transparent);
-}
-.week-link:hover::before, .week-link:focus-visible::before { opacity: 1; }
-.week-link:hover .wk-num, .week-link:focus-visible .wk-num { transform: rotate(-8deg) scale(1.06); }
-.week-link:hover .wk-go, .week-link:focus-visible .wk-go {
-  background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: translateX(3px);
-}
-.week-link:active { transform: translateY(-1px) scale(0.99); }
-@media (prefers-reduced-motion: reduce) {
-  .week-link, .wk-num, .wk-go { transition: none; }
-  .week-link:hover, .week-link:hover .wk-num, .week-link:hover .wk-go { transform: none; }
-}
+.wk-open span { transition: transform 0.15s ease; }
+.week-card:hover, .week-card:focus-visible { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--accent); }
+.week-card:hover .wk-open span, .week-card:focus-visible .wk-open span { transform: translateX(4px); }
+.week-card:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--text); }
+.week-grid:has(.week-card) { gap: 22px; align-items: stretch; }
+@media (prefers-reduced-motion: reduce) { .week-card, .wk-open span { transition: none; } }
