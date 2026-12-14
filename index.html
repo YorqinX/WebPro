@@ -36,7 +36,6 @@
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#nodejs">Node.js</a></li>
           <li><a href="#assignments">Assignments</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -318,30 +317,6 @@
     </section>
 
     <!-- ASSIGNMENTS -->
-    <section id="nodejs" class="section alt" aria-labelledby="node-title">
-      <div class="wrap">
-        <p class="section-tag">Node.js</p>
-        <h2 id="node-title">Node.js server demo</h2>
-        <p class="muted">This page talks to a real Node.js server I wrote. The server receives requests, reads the URL, method and JSON body, and sends back a response. The same server also runs my Student Grades app, where names and scores can be edited.</p>
-
-        <form id="node-form" class="node-demo">
-          <label for="node-name">Your name</label>
-          <input id="node-name" type="text" value="Yorqin" autocomplete="off">
-          <div class="node-actions">
-            <button type="button" class="project-link" data-call="greet">GET /greet?name=</button>
-            <button type="button" class="project-link" data-call="echo">POST /echo</button>
-            <button type="button" class="project-link" data-call="students">GET /api/students</button>
-          </div>
-          <pre id="node-out" class="node-out" aria-live="polite">Press a button to send a request to the server.</pre>
-        </form>
-
-        <p>
-          <a class="project-link" href="https://github.com/YorqinX/node-lab/blob/main/server.js">Server code <span aria-hidden="true">→</span></a>
-          <a class="project-link" id="node-grades-link" href="https://github.com/YorqinX/node-lab">Student Grades app <span aria-hidden="true">→</span></a>
-        </p>
-      </div>
-    </section>
-
     <section id="assignments" class="section alt" aria-labelledby="assign-title">
       <div class="wrap">
         <p class="section-tag">04 / Archive</p>
@@ -431,6 +406,5 @@
   </footer>
 
   <script src="script.js" defer></script>
-  <script src="node-demo.js" defer></script>
 </body>
 </html>

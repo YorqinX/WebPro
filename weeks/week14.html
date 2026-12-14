@@ -34,7 +34,7 @@
       <p class="lead">Fetching data in React with a reusable hook, then running JavaScript on the server with Node.js.</p>
       <ul class="chips"><li>fetch</li><li>useFetch</li><li>AbortController</li><li>Node.js</li><li>http</li><li>fs</li><li>dotenv</li></ul>
       <div class="stats"><div><strong>5</strong>exercises</div><div><strong>2</strong>challenges</div><div><strong>3</strong>homework</div></div>
-      <ul class="toc"><li><a href="#w14-1"><span class="num">HW</span>GitHub-powered portfolio</a></li><li><a href="#w14-2"><span class="num">HW</span>Repository detail</a></li><li><a href="#w14-3"><span class="num">CH</span>GitHub repository explorer</a></li><li><a href="#w14-4"><span class="num">E1-4</span>Fetch exercises with live demos</a></li><li><a href="#w14-5"><span class="num">LAB</span>Node.js server</a></li><li><a href="#w14-6"><span class="num">CH</span>Student grade calculator</a></li><li><a href="#w14-7"><span class="num">E1</span>What is the main difference between `readFileSync` and `readFile`?</a></li><li><a href="#w14-8"><span class="num">E2</span>What is the difference between `module.exports` and `exports` in CommonJS?</a></li><li><a href="#w14-9"><span class="num">E3</span>Print the names and sizes of all files in the current directory.</a></li><li><a href="#w14-10"><span class="num">E4</span>Why should `node_modules` be added to `.gitignore`?</a></li></ul>
+      <ul class="toc"><li><a href="#w14-1"><span class="num">HW</span>GitHub-powered portfolio</a></li><li><a href="#w14-2"><span class="num">HW</span>Repository detail</a></li><li><a href="#w14-3"><span class="num">CH</span>GitHub repository explorer</a></li><li><a href="#w14-4"><span class="num">E1-4</span>Fetch exercises with live demos</a></li><li><a href="#w14-5"><span class="num">LAB</span>Node.js server and Student Grades app</a></li><li><a href="#w14-7"><span class="num">E1</span>What is the main difference between `readFileSync` and `readFile`?</a></li><li><a href="#w14-8"><span class="num">E2</span>What is the difference between `module.exports` and `exports` in CommonJS?</a></li><li><a href="#w14-9"><span class="num">E3</span>Print the names and sizes of all files in the current directory.</a></li><li><a href="#w14-10"><span class="num">E4</span>Why should `node_modules` be added to `.gitignore`?</a></li></ul>
     </section>
     <section class="section"><h2>Monday: APIs in React</h2>
 <article class="card" id="w14-1">
@@ -447,7 +447,7 @@ export default Exercises;</code></pre></div></details>
 </article>
 </section><section class="section"><h2>Friday: Node.js</h2>
 <article class="card" id="w14-5">
-<div class="card-head"><span class="badge hw">LAB</span><div><h3>Node.js server</h3></div></div>
+<div class="card-head"><span class="badge hw">LAB</span><div><h3>Node.js server and Student Grades app</h3></div></div>
 <p class="goal"><b>Goal:</b> A server built only with the http module: / says Welcome, /time returns JSON, /data reads a file, anything else is 404. I extended it so it also reads query strings and JSON bodies (/greet, /echo) and runs the Student Grades app, where names and scores can be edited (/grades).</p>
 <div class="actions"><a class="btn" href="https://node-lab-0mcu.onrender.com/grades" target="_blank" rel="noopener">Student Grades app (live) ↗</a><a class="btn" href="https://node-lab-0mcu.onrender.com/time" target="_blank" rel="noopener">Live server: /time ↗</a><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/server.js" target="_blank" rel="noopener">server.js on GitHub ↗</a></div>
 <details class="code"><summary>Show code <code>server.js</code><span class="meta">136 lines</span></summary>
@@ -622,10 +622,8 @@ HTTP/1.1 404 Not Found
 Content-Type: text/plain; charset=utf-8
 
 Not Found</code></pre></div>
-</article>
-<article class="card" id="w14-6">
-<div class="card-head"><span class="badge">CH</span><div><h3>Student grade calculator</h3></div></div>
-<p class="goal"><b>Goal:</b> Practice challenge: read students.json, compute averages and letter grades, write grades.json and print a table.</p>
+<h4 style="margin:32px 0 8px;font-size:1.1rem">Challenge: grade calculator script (grades.js)</h4>
+<p class="goal"><b>Goal:</b> Read students.json, compute averages and letter grades, write grades.json and print a table. The web app above uses the same grading rules.</p>
 <div class="actions"><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/grades.js" target="_blank" rel="noopener">grades.js on GitHub ↗</a></div>
 <details class="code"><summary>Show code <code>grades.js</code><span class="meta">26 lines</span></summary>
 <div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">const fs = require(&#x27;fs/promises&#x27;);
