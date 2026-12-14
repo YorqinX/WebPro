@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Address of the deployed Node.js server (node-lab). Leave empty until it is deployed.
-  var NODE_API = "";
+  var NODE_API = "https://node-lab-0mcu.onrender.com";
 
   var out = document.getElementById("node-out");
   var nameInput = document.getElementById("node-name");
