@@ -276,3 +276,10 @@ a { color: var(--accent-text); }
 .week-card:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--text); }
 .week-grid:has(.week-card) { gap: 22px; align-items: stretch; }
 @media (prefers-reduced-motion: reduce) { .week-card, .wk-open span { transition: none; } }
+
+/* ============ Node.js demo ============ */
+.node-demo { display: grid; gap: 12px; margin-block: 24px; max-width: 760px; }
+.node-demo input { padding: 10px 12px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.node-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.node-actions button { font: inherit; font-family: var(--mono); cursor: pointer; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.node-out { margin: 0; padding: 16px; min-height: 120px; overflow: auto; white-space: pre-wrap; font-family: var(--mono); font-size: 0.9rem; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
