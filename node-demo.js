@@ -7,7 +7,7 @@
   var nameInput = document.getElementById("node-name");
   var gradesLink = document.getElementById("node-grades-link");
   if (!out) return;
-  if (NODE_API) gradesLink.href = NODE_API + "/";
+  if (NODE_API) gradesLink.href = NODE_API + "/grades";
 
   function show(text) { out.textContent = text; }
 

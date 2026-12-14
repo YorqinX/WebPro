@@ -448,38 +448,142 @@ export default Exercises;</code></pre></div></details>
 </section><section class="section"><h2>Friday: Node.js</h2>
 <article class="card" id="w14-5">
 <div class="card-head"><span class="badge hw">LAB</span><div><h3>Node.js server</h3></div></div>
-<p class="goal"><b>Goal:</b> A server built only with the http module: / says Welcome, /time returns JSON, /data reads a file, anything else is 404.</p>
-<div class="actions"><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/server.js" target="_blank" rel="noopener">server.js on GitHub ↗</a></div>
-<details class="code"><summary>Show code <code>server.js</code><span class="meta">32 lines</span></summary>
+<p class="goal"><b>Goal:</b> A server built only with the http module: / says Welcome, /time returns JSON, /data reads a file, anything else is 404. I extended it so it also reads query strings and JSON bodies (/greet, /echo) and runs the Student Grades app, where names and scores can be edited (/grades).</p>
+<div class="actions"><a class="btn" href="https://node-lab-0mcu.onrender.com/grades" target="_blank" rel="noopener">Student Grades app (live) ↗</a><a class="btn" href="https://node-lab-0mcu.onrender.com/time" target="_blank" rel="noopener">Live server: /time ↗</a><a class="btn" href="https://github.com/YorqinX/node-lab/blob/main/server.js" target="_blank" rel="noopener">server.js on GitHub ↗</a></div>
+<details class="code"><summary>Show code <code>server.js</code><span class="meta">136 lines</span></summary>
 <div class="code-wrap"><button class="btn copy" type="button">Copy</button><pre><code class="language-javascript">require(&#x27;dotenv&#x27;).config();
 const http = require(&#x27;http&#x27;);
 const fs = require(&#x27;fs/promises&#x27;);
 const path = require(&#x27;path&#x27;);
 
 const PORT = process.env.PORT || 3000;
+const STUDENTS_FILE = path.join(__dirname, &#x27;students.json&#x27;);
+
+const TYPES = {
+  &#x27;.html&#x27;: &#x27;text/html&#x27;, &#x27;.js&#x27;: &#x27;text/javascript&#x27;, &#x27;.css&#x27;: &#x27;text/css&#x27;, &#x27;.json&#x27;: &#x27;application/json&#x27;,
+};
+
+const gradeFor = (avg) =&gt; (avg &gt;= 90 ? &#x27;A&#x27; : avg &gt;= 80 ? &#x27;B&#x27; : avg &gt;= 70 ? &#x27;C&#x27; : avg &gt;= 60 ? &#x27;D&#x27; : &#x27;F&#x27;);
 
 function send(res, status, body, type = &#x27;text/plain&#x27;) {
-  res.writeHead(status, { &#x27;Content-Type&#x27;: `${type}; charset=utf-8` });
+  res.writeHead(status, {
+    &#x27;Content-Type&#x27;: `${type}; charset=utf-8`,
+    &#x27;Access-Control-Allow-Origin&#x27;: &#x27;*&#x27;,
+    &#x27;Access-Control-Allow-Methods&#x27;: &#x27;GET, POST, PUT, DELETE, OPTIONS&#x27;,
+    &#x27;Access-Control-Allow-Headers&#x27;: &#x27;Content-Type&#x27;,
+  });
   res.end(body);
+}
+const json = (res, status, data) =&gt; send(res, status, JSON.stringify(data), &#x27;application/json&#x27;);
+
+async function readBody(req) {
+  let raw = &#x27;&#x27;;
+  for await (const chunk of req) {
+    raw += chunk;
+    if (raw.length &gt; 1e5) throw new Error(&#x27;Body too large&#x27;);
+  }
+  return raw ? JSON.parse(raw) : {};
+}
+
+const loadStudents = async () =&gt; JSON.parse(await fs.readFile(STUDENTS_FILE, &#x27;utf8&#x27;));
+const saveStudents = (list) =&gt; fs.writeFile(STUDENTS_FILE, JSON.stringify(list, null, 2));
+
+function withGrade(s) {
+  const average = s.scores.length ? s.scores.reduce((a, b) =&gt; a + b, 0) / s.scores.length : 0;
+  return { ...s, average: Number(average.toFixed(2)), grade: gradeFor(average) };
+}
+
+function validate(body) {
+  const name = typeof body.name === &#x27;string&#x27; ? body.name.trim() : &#x27;&#x27;;
+  if (!name) return { error: &#x27;name is required&#x27; };
+  const scores = body.scores;
+  if (!Array.isArray(scores) || scores.length === 0 || scores.some((n) =&gt; typeof n !== &#x27;number&#x27; || n &lt; 0 || n &gt; 100)) {
+    return { error: &#x27;scores must be a non-empty array of numbers from 0 to 100&#x27; };
+  }
+  return { name, scores };
+}
+
+async function students(req, res, id) {
+  const list = await loadStudents();
+  // Give old records without ids a stable id (index based) the first time.
+  list.forEach((s, i) =&gt; { if (!s.id) s.id = i + 1; });
+
+  if (req.method === &#x27;GET&#x27; &amp;&amp; id === null) return json(res, 200, list.map(withGrade));
+
+  if (req.method === &#x27;POST&#x27; &amp;&amp; id === null) {
+    const v = validate(await readBody(req));
+    if (v.error) return json(res, 400, { error: v.error });
+    const student = { id: Math.max(0, ...list.map((s) =&gt; s.id)) + 1, ...v };
+    list.push(student);
+    await saveStudents(list);
+    return json(res, 201, withGrade(student));
+  }
+
+  const index = list.findIndex((s) =&gt; s.id === id);
+  if (index === -1) return json(res, 404, { error: &#x27;Student not found&#x27; });
+
+  if (req.method === &#x27;GET&#x27;) return json(res, 200, withGrade(list[index]));
+  if (req.method === &#x27;PUT&#x27;) {
+    const v = validate({ ...list[index], ...(await readBody(req)) });
+    if (v.error) return json(res, 400, { error: v.error });
+    list[index] = { id, ...v };
+    await saveStudents(list);
+    return json(res, 200, withGrade(list[index]));
+  }
+  if (req.method === &#x27;DELETE&#x27;) {
+    const [removed] = list.splice(index, 1);
+    await saveStudents(list);
+    return json(res, 200, withGrade(removed));
+  }
+  return json(res, 405, { error: &#x27;Method not allowed&#x27; });
+}
+
+async function serveStatic(res, pathname) {
+  const file = pathname === &#x27;/grades&#x27; ? &#x27;index.html&#x27; : pathname.slice(1);
+  const full = path.join(__dirname, &#x27;public&#x27;, file);
+  if (!full.startsWith(path.join(__dirname, &#x27;public&#x27;))) return send(res, 404, &#x27;Not Found&#x27;);
+  try {
+    const data = await fs.readFile(full);
+    return send(res, 200, data, TYPES[path.extname(full)] || &#x27;text/plain&#x27;);
+  } catch {
+    return send(res, 404, &#x27;Not Found&#x27;);
+  }
 }
 
 const server = http.createServer(async (req, res) =&gt; {
-  const { pathname } = new URL(req.url, &#x27;http://localhost&#x27;);
+  const url = new URL(req.url, &#x27;http://localhost&#x27;);
+  const { pathname } = url;
+  try {
+    if (req.method === &#x27;OPTIONS&#x27;) return send(res, 204, &#x27;&#x27;);
 
-  if (req.method !== &#x27;GET&#x27;) return send(res, 404, &#x27;Not Found&#x27;);
-  if (pathname === &#x27;/&#x27;) return send(res, 200, &#x27;Welcome&#x27;);
-  if (pathname === &#x27;/time&#x27;) {
-    return send(res, 200, JSON.stringify({ time: new Date().toISOString() }), &#x27;application/json&#x27;);
-  }
-  if (pathname === &#x27;/data&#x27;) {
-    try {
-      const data = await fs.readFile(path.join(__dirname, &#x27;data.json&#x27;), &#x27;utf8&#x27;);
-      return send(res, 200, data, &#x27;application/json&#x27;);
-    } catch {
-      return send(res, 500, &#x27;Could not read data.json&#x27;);
+    // Original Week 14 routes: / says Welcome, /time returns JSON, /data reads a file
+    if (req.method === &#x27;GET&#x27; &amp;&amp; pathname === &#x27;/&#x27;) return send(res, 200, &#x27;Welcome&#x27;);
+    if (req.method === &#x27;GET&#x27; &amp;&amp; pathname === &#x27;/time&#x27;) return json(res, 200, { time: new Date().toISOString() });
+    if (req.method === &#x27;GET&#x27; &amp;&amp; pathname === &#x27;/data&#x27;) {
+      return send(res, 200, await fs.readFile(path.join(__dirname, &#x27;data.json&#x27;), &#x27;utf8&#x27;), &#x27;application/json&#x27;);
     }
+    // Reads query strings and replies based on them
+    if (req.method === &#x27;GET&#x27; &amp;&amp; pathname === &#x27;/greet&#x27;) {
+      const name = url.searchParams.get(&#x27;name&#x27;) || &#x27;stranger&#x27;;
+      return json(res, 200, { message: `Hello, ${name}!` });
+    }
+    // Reads a JSON body and replies based on it
+    if (req.method === &#x27;POST&#x27; &amp;&amp; pathname === &#x27;/echo&#x27;) {
+      const body = await readBody(req);
+      return json(res, 200, { youSent: body, receivedAt: new Date().toISOString() });
+    }
+
+    // Student grade app API
+    const match = pathname.match(/^\/api\/students(?:\/(\d+))?$/);
+    if (match) return await students(req, res, match[1] ? Number(match[1]) : null);
+
+    if (req.method === &#x27;GET&#x27;) return await serveStatic(res, pathname);
+    return send(res, 404, &#x27;Not Found&#x27;);
+  } catch (error) {
+    if (error instanceof SyntaxError) return json(res, 400, { error: &#x27;Invalid JSON&#x27; });
+    console.error(error);
+    return json(res, 500, { error: &#x27;Server error&#x27; });
   }
-  return send(res, 404, &#x27;Not Found&#x27;);
 });
 
 server.listen(PORT, () =&gt; console.log(`Server running at http://localhost:${PORT}`));</code></pre></div></details>
